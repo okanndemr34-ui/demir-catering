@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 export default function Header() {
   const [open, setOpen] = useState(false);
   return (
@@ -12,18 +13,18 @@ export default function Header() {
         </div>
       </div>
       <header>
-        <a className="brand" href="#" aria-label="Demir Catering ana sayfa">
+        <Link className="brand" href="/" aria-label="Demir Catering ana sayfa">
           <img
-            src="/assets/logo.jpg"
+            src="/assets/logo.webp"
             alt="Demir Catering logosu"
-            width={1254}
-            height={1254}
+            width={160}
+            height={160}
             decoding="async"
           />
           <span>
             DEMİR <small>CATERING</small>
           </span>
-        </a>
+        </Link>
         <button
           id="nav-toggle"
           className="nav-toggle"
@@ -41,10 +42,10 @@ export default function Header() {
             if (e.key === "Escape") setOpen(false);
           }}
         >
-          <a href="#hizmetler">Hizmetlerimiz</a>
-          <a href="#menuler">Menüler &amp; Fiyatlar</a>
-          <a href="#nasil">Nasıl çalışır?</a>
-          <a href="#iletisim">İletişim</a>
+          <a href="/#hizmetler">Hizmetlerimiz</a>
+          <a href="/#menuler">Menüler &amp; Fiyatlar</a>
+          <a href="/#nasil">Nasıl çalışır?</a>
+          <a href="/#iletisim">İletişim</a>
         </nav>
         <a className="button small header-cta" href="#teklif">
           Teklif alın <span>→</span>

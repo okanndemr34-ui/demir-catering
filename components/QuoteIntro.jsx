@@ -4,7 +4,7 @@ export default function QuoteIntro() {
       <div className="quote-copy">
         <p className="eyebrow">04 / SİZE ÖZEL TEKLİF</p>
         <h2>
-          Sofranız için
+          Catering teklifiniz için
           <br />
           ilk adımı atalım.
         </h2>

@@ -5,9 +5,9 @@ export default function MenuHeading() {
         <div>
           <p className="eyebrow">02 / MENÜLER &amp; FİYATLAR</p>
           <h2>
-            Lezzeti seçin.
+            Catering menüleri
             <br />
-            Bütçenizi planlayın.
+            ve güncel fiyatlar.
           </h2>
         </div>
         <p>

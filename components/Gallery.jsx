@@ -31,29 +31,29 @@ export default function Gallery() {
         </div>
         <div className="new-food-gallery">
           <button
-            data-poster="/assets/personel-sunum.png"
+            data-poster="/assets/personel-sunum.webp"
             aria-label="Yeni personel yemeği sunumunu büyüt"
           >
             <img
-              src="/assets/personel-sunum.png"
+              src="/assets/personel-sunum.webp"
               alt="Üç gözlü kapta personel yemeği örnek sunumu"
               loading="lazy"
-              width={1536}
-              height={1024}
+              width={1280}
+              height={853}
               decoding="async"
             />
             <span>Personel yemeği · Örnek sunum →</span>
           </button>
           <button
-            data-poster="/assets/mevlut-sunum.png"
+            data-poster="/assets/mevlut-sunum.webp"
             aria-label="Yeni mevlüt yemeği sunumunu büyüt"
           >
             <img
-              src="/assets/mevlut-sunum.png"
+              src="/assets/mevlut-sunum.webp"
               alt="Üç gözlü kapta mevlüt menüsü örnek sunumu"
               loading="lazy"
-              width={1536}
-              height={1024}
+              width={1280}
+              height={853}
               decoding="async"
             />
             <span>Mevlüt menüsü · Örnek sunum →</span>
@@ -61,12 +61,12 @@ export default function Gallery() {
         </div>
         <div className="posters">
           <button
-            data-poster="/assets/personel.jpg"
+            data-poster="/assets/personel.webp"
             aria-label="Personel yemeği afişini büyüt"
           >
             <img
               loading="lazy"
-              src="/assets/personel.jpg"
+              src="/assets/personel.webp"
               alt="İlk hafta Standart 149 TL + KDV, Premium 179 TL + KDV"
               width={1080}
               height={1440}
@@ -75,12 +75,12 @@ export default function Gallery() {
             <span>Personel tanışma paketi →</span>
           </button>
           <button
-            data-poster="/assets/mevlut.jpg"
+            data-poster="/assets/mevlut.webp"
             aria-label="Mevlüt menüsü afişini büyüt"
           >
             <img
               loading="lazy"
-              src="/assets/mevlut.jpg"
+              src="/assets/mevlut.webp"
               alt="Mevlüt menüleri ve fiyatları"
               width={864}
               height={1536}
@@ -89,15 +89,15 @@ export default function Gallery() {
             <span>Mevlüt menüleri →</span>
           </button>
           <button
-            data-poster="/assets/organizasyon.jpg"
+            data-poster="/assets/organizasyon.webp"
             aria-label="Organizasyon afişini büyüt"
           >
             <img
               loading="lazy"
-              src="/assets/organizasyon.jpg"
+              src="/assets/organizasyon.webp"
               alt="Düğün nişan ve fuar catering hizmetleri"
-              width={1536}
-              height={1024}
+              width={1280}
+              height={853}
               decoding="async"
             />
             <span>Özel gün &amp; organizasyon →</span>

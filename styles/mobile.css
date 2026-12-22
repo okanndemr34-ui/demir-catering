@@ -1,6 +1,8 @@
 /* Contain intrinsic widths without hiding horizontal overflow or changing desktop design. */
 .hero > *,
+.service-hero > *,
 .services > *,
+.other-services-grid > *,
 .price-grid > *,
 .form-grid > *,
 .quote > *,
@@ -16,6 +18,9 @@ img {
 @media (max-width: 760px) {
   h1 {
     font-size: clamp(43px, 7.7vw, 58px);
+  }
+  .service-hero h1 {
+    font-size: clamp(30px, 7.5vw, 42px);
   }
   .form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

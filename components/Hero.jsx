@@ -1,23 +1,26 @@
 import { preload } from "react-dom";
 export default function Hero() {
-  preload("/assets/personel-sunum.png", { as: "image", fetchPriority: "high" });
+  preload("/assets/personel-sunum.webp", {
+    as: "image",
+    fetchPriority: "high",
+  });
   return (
     <>
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span></span> DEMİR CATERING
+            <span></span> DEMİR CATERING · İSTANBUL AVRUPA YAKASI
           </p>
           <h1>
-            Birlikte kurulan
+            Beylikdüzü’nden
             <br />
-            sofralara,
+            Avrupa Yakası’na,
             <br />
-            <em>özenle.</em>
+            <em>özenli catering.</em>
           </h1>
           <p className="intro">
-            İş yerinizde her gün, özel günlerinizde hep yanınızda. Kalabalık
-            sofraların lezzetini birlikte planlayalım.
+            İş yerinizde günlük personel yemeği, mevlüt ve özel günlerinizde hep
+            yanınızda. Kalabalık sofraların lezzetini birlikte planlayalım.
           </p>
           <div className="actions">
             <a className="button" href="#menuler">
@@ -35,11 +38,16 @@ export default function Hero() {
             <span>ORGANİZASYON</span>
           </div>
         </div>
-        <div
-          className="hero-photo"
-          role="img"
-          aria-label="Pilav, ana yemek ve salatadan oluşan örnek personel yemeği sunumu"
-        >
+        <div className="hero-photo">
+          <img
+            className="hero-img"
+            src="/assets/personel-sunum.webp"
+            alt="Pilav, ana yemek ve salatadan oluşan örnek personel yemeği sunumu"
+            width={1280}
+            height={853}
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className="photo-top">
             HER SOFRAYA AYNI ÖZEN <span>✦</span>
           </div>

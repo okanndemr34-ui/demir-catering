@@ -120,13 +120,15 @@ header {
   letter-spacing: 5px;
   margin-top: 4px;
 }
-nav {
+header nav {
   display: flex;
   gap: 28px;
   font-size: 13px;
 }
-nav a:hover,
-.text-link:hover {
+header nav a:hover,
+.text-link:hover,
+.footer-links a:hover,
+.breadcrumb a:hover {
   color: #ff6672;
 }
 .button {
@@ -224,17 +226,27 @@ h1 em {
 }
 .hero-photo {
   position: relative;
-  background-image:
-    linear-gradient(0deg, #111c, transparent 55%, #1118),
-    url("/assets/personel.jpg");
-  background-size:
-    auto,
-    auto 185%;
-  background-position:
-    center,
-    50% 100%;
+  overflow: hidden;
+  background-color: #20201f;
   border-left: 1px solid #303030;
   min-height: 580px;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #141414 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
 }
 .photo-top {
   position: absolute;
@@ -245,6 +257,7 @@ h1 em {
   letter-spacing: 2px;
   display: flex;
   justify-content: space-between;
+  z-index: 2;
 }
 .photo-top span {
   font-size: 26px;
@@ -258,6 +271,7 @@ h1 em {
   background: #171717ef;
   border-left: 3px solid var(--red);
   backdrop-filter: blur(8px);
+  z-index: 2;
 }
 .offer > span {
   font-size: 9px;
@@ -294,6 +308,7 @@ h1 em {
   right: 35px;
   font-size: 10px;
   color: #ddd;
+  z-index: 2;
 }
 .regions {
   border-block: 1px solid #363636;
@@ -345,27 +360,25 @@ h1 em {
   gap: 28px;
 }
 .service-photo {
+  position: relative;
   height: 260px;
-  background-repeat: no-repeat;
+  overflow: hidden;
+  background: #20201f;
+}
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
   transition: filter 0.2s;
 }
-.service:hover .service-photo {
+.service-photo.event img {
+  transform: scale(1.85);
+  transform-origin: 14% 40%;
+}
+.service:hover .service-photo img {
   filter: brightness(1.15);
-}
-.staff {
-  background-image: url("/assets/personel.jpg");
-  background-size: 100% auto;
-  background-position: center 87%;
-}
-.memorial {
-  background-image: url("/assets/mevlut.jpg");
-  background-size: 100% auto;
-  background-position: center 30%;
-}
-.event {
-  background-image: url("/assets/organizasyon.jpg");
-  background-size: auto 190%;
-  background-position: 12% 40%;
 }
 .service-title {
   display: flex;
@@ -769,7 +782,7 @@ dialog button {
   }
 }
 @media (max-width: 1050px) {
-  nav {
+  header nav {
     gap: 17px;
     font-size: 11px;
   }
@@ -780,11 +793,6 @@ dialog button {
   .actions {
     flex-wrap: wrap;
     gap: 16px;
-  }
-  .hero-photo {
-    background-size:
-      auto,
-      auto 170%;
   }
   .offer {
     left: 20px;
@@ -858,7 +866,7 @@ dialog button {
     padding: 8px 13px;
     font-size: 12px;
   }
-  nav {
+  header nav {
     display: none;
     position: absolute;
     top: 78px;
@@ -869,7 +877,7 @@ dialog button {
     border-bottom: 1px solid #444;
     font-size: 15px;
   }
-  nav.open {
+  header nav.open {
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -908,13 +916,10 @@ dialog button {
   }
   .hero-photo {
     min-height: 420px;
-    background-size:
-      auto,
-      auto 196%;
-    background-position:
-      center,
-      center 99%;
     border: 0;
+  }
+  .hero-img {
+    object-position: center top;
   }
   .photo-top {
     top: 17px;
@@ -983,15 +988,9 @@ dialog button {
   .service > p {
     max-width: none;
   }
-  .staff {
-    background-position: center 87%;
-  }
-  .memorial {
-    background-position: center 30%;
-  }
-  .event {
-    background-size: 100% auto;
-    background-position: center 43%;
+  .service-photo.event img {
+    transform: none;
+    object-position: center 43%;
   }
   .tabs {
     gap: 18px;
@@ -1131,24 +1130,7 @@ dialog button {
   }
 }
 
-/* Keep the original food photography focused within the layout. */
-.hero-photo {
-  background-size:
-    auto,
-    auto 285%;
-  background-position:
-    center,
-    50% 84%;
-}
 @media (max-width: 760px) {
-  .hero-photo {
-    background-size:
-      auto,
-      auto 285%;
-    background-position:
-      center,
-      50% 84%;
-  }
   h1 {
     font-size: 58px;
   }
@@ -1157,33 +1139,6 @@ dialog button {
   }
 }
 
-/* Updated catering photography and second contact line. */
-.hero-photo {
-  background-color: #20201f;
-  background-image:
-    linear-gradient(0deg, #141414 0%, transparent 65%),
-    url("/assets/personel-sunum.png");
-  background-size:
-    100% 100%,
-    100% auto;
-  background-position:
-    center,
-    center 15%;
-  background-repeat: no-repeat;
-}
-.staff {
-  background-image: url("/assets/personel-sunum.png");
-  background-size: cover;
-  background-position: center;
-}
-.memorial {
-  background-image: url("/assets/mevlut-sunum.png");
-  background-size: cover;
-  background-position: center;
-}
-.service-photo {
-  position: relative;
-}
 .service-photo small {
   position: absolute;
   right: 10px;
@@ -1239,14 +1194,6 @@ dialog button {
   .new-food-gallery {
     grid-template-columns: 1fr;
     gap: 18px;
-  }
-  .hero-photo {
-    background-size:
-      100% 100%,
-      100% auto;
-    background-position:
-      center,
-      center top;
   }
   .photo-top {
     background: #141414b0;
@@ -1344,5 +1291,111 @@ dialog button {
   }
   .savings-example strong {
     font-size: 18px;
+  }
+}
+
+/* Footer hizmet bağlantıları ve alt sayfa düzeni */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid #262626;
+  font-size: 13px;
+  color: #d6d3ce;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.service-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.service-hero h1 {
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.06;
+  margin-bottom: 20px;
+}
+.service-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: #e2dfd9;
+}
+.service-highlights li::before {
+  content: "✦";
+  color: var(--red);
+  margin-right: 10px;
+  font-size: 11px;
+}
+.service-hero-media {
+  border: 1px solid #303030;
+  background: #20201f;
+  overflow: hidden;
+}
+.service-hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.other-services {
+  padding-top: 20px;
+}
+.other-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.other-service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  transition: border-color 0.2s;
+}
+.other-service-card:hover {
+  border-color: var(--red);
+}
+.other-service-card h3 {
+  margin: 0;
+}
+.other-service-card p {
+  margin: 0;
+  font-size: 14px;
+}
+.other-service-card span {
+  margin-top: auto;
+  font-size: 13px;
+  color: #ff6672;
+}
+@media (max-width: 900px) {
+  .service-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .other-services-grid {
+    grid-template-columns: 1fr;
   }
 }

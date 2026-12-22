@@ -16,9 +16,9 @@ export const metadata = {
     description: site.description,
     images: [
       {
-        url: "/assets/personel-sunum.png",
-        width: 1536,
-        height: 1024,
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
         alt: "Demir Catering üç gözlü kapta personel yemeği örnek sunumu",
       },
     ],
@@ -27,9 +27,12 @@ export const metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/assets/personel-sunum.png"],
+    images: ["/assets/og-image.jpg"],
   },
-  icons: { icon: "/assets/logo.jpg", apple: "/assets/logo.jpg" },
+  icons: {
+    icon: "/assets/favicon.png",
+    apple: "/assets/apple-touch-icon.png",
+  },
 };
 export const viewport = {
   width: "device-width",

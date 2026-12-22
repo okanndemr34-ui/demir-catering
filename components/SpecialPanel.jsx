@@ -9,11 +9,11 @@ export default function SpecialPanel() {
       >
         <div className="custom-event">
           <img
-            src="/assets/organizasyon.jpg"
+            src="/assets/organizasyon.webp"
             alt="Demir Catering düğün, nişan ve fuar catering tanıtımı"
             loading="lazy"
-            width={1536}
-            height={1024}
+            width={1280}
+            height={853}
             decoding="async"
           />
           <div>

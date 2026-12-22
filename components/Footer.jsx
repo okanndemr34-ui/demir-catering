@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { serviceList } from "../lib/services";
+
 export default function Footer() {
   return (
     <>
@@ -28,6 +31,14 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        <nav className="footer-links" aria-label="Hizmet sayfaları">
+          <Link href="/">Ana Sayfa</Link>
+          {serviceList.map((service) => (
+            <Link key={service.slug} href={service.path}>
+              {service.label}
+            </Link>
+          ))}
+        </nav>
         <div className="footer-bottom">
           <span>
             © <span>{new Date().getFullYear()}</span> Demir Catering
