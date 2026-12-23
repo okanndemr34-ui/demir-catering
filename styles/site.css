@@ -1457,3 +1457,80 @@ dialog button {
     padding: 22px 18px;
   }
 }
+
+/* Çerez izni: Reddet ve Kabul et bilerek aynı görünür. */
+.cookie-banner {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 8;
+  width: min(440px, calc(100vw - 48px));
+  padding: 22px 24px;
+  background: #202020;
+  border: 1px solid #666;
+}
+.cookie-banner p {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text);
+}
+.cookie-banner a {
+  text-decoration: underline;
+}
+.cookie-banner > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cookie-banner button {
+  width: 100%;
+  min-height: 46px;
+  background: #f6f3ed;
+  border: 1px solid #f6f3ed;
+  color: #141414;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cookie-banner button:hover {
+  background: #dcd8d0;
+}
+.cookie-links {
+  display: flex;
+  gap: 15px;
+}
+.cookie-links button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.cookie-links a:hover,
+.cookie-links button:hover {
+  color: #ff6672;
+}
+.legal {
+  max-width: 820px;
+}
+.legal h1 {
+  font-size: clamp(38px, 5vw, 56px);
+}
+.legal h2 {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+  margin: 38px 0 12px;
+}
+.legal li {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.legal p a {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  /* Alttaki sabit arama çubuğunun üstünde durur. */
+  .cookie-banner {
+    left: 12px;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    padding: 16px;
+  }
+}

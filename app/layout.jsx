@@ -1,5 +1,6 @@
 import "../styles/site.css";
 import "../styles/mobile.css";
+import CookieConsent from "../components/CookieConsent";
 import { site } from "../lib/site";
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -43,7 +44,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }

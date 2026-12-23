@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useQuote } from "./QuoteProvider";
 import { calculateQuote } from "../lib/pricing";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
+import { trackEvent } from "../lib/analytics";
 export default function QuoteForm({ defaultRegion = "" }) {
   const { selected, setSelected, period, setPeriod } = useQuote();
   const [people, setPeople] = useState("50");
@@ -27,6 +28,8 @@ export default function QuoteForm({ defaultRegion = "" }) {
       "_blank",
       "noopener,noreferrer",
     );
+    // Yalnızca seçilen menünün kodu sayılır; formdaki kişisel bilgiler gönderilmez.
+    trackEvent("teklif_formu", { menu: selected });
   }
   return (
     <form id="quote-form" onSubmit={submit}>

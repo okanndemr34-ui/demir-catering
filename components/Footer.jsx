@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { serviceList } from "../lib/services";
 import { areaPageList } from "../lib/area-pages";
+import { site } from "../lib/site";
 
 export default function Footer() {
   return (
@@ -42,6 +43,14 @@ export default function Footer() {
             © <span>{new Date().getFullYear()}</span> Demir Catering
           </span>
           <span>Beylikdüzü · Hadımköy · Esenyurt · Büyükçekmece · Avcılar</span>
+          {site.analyticsId && (
+            <span className="cookie-links">
+              <Link href="/cerez-ve-gizlilik/">Çerez ve gizlilik</Link>
+              <button type="button" data-cookie-settings>
+                Çerez tercihleri
+              </button>
+            </span>
+          )}
           <a href="#">Başa dön ↑</a>
         </div>
       </footer>
