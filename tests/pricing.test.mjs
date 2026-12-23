@@ -4,17 +4,17 @@ import { calculateQuote, personnelPrice } from "../lib/pricing.js";
 import { buildWhatsAppUrl } from "../lib/whatsapp.js";
 test("Normal tariff boundaries and first-week rates", () => {
   for (const [count, s, p] of [
-    [1, 199, 249],
-    [20, 199, 249],
-    [21, 189, 239],
-    [50, 189, 239],
-    [51, 179, 229],
-    [100, 179, 229],
+    [1, 229, 279],
+    [20, 229, 279],
+    [21, 219, 269],
+    [50, 219, 269],
+    [51, 209, 259],
+    [100, 209, 259],
   ]) {
     assert.equal(personnelPrice("standart", count, "regular"), s);
     assert.equal(personnelPrice("premium", count, "regular"), p);
-    assert.equal(personnelPrice("standart", count, "intro"), 149);
-    assert.equal(personnelPrice("premium", count, "intro"), 179);
+    assert.equal(personnelPrice("standart", count, "intro"), 179);
+    assert.equal(personnelPrice("premium", count, "intro"), 209);
   }
 });
 test("Unsupported counts and custom quotes never fabricate prices", () => {
@@ -40,7 +40,7 @@ test("Savings, tax and chosen phone survive WhatsApp encoding", () => {
     ),
   );
   assert.equal(url.pathname, "/905342736607");
-  assert.match(url.searchParams.get("text"), /11.950 TL/);
+  assert.match(url.searchParams.get("text"), /13.450 TL/);
   assert.match(url.searchParams.get("text"), /İlk haftadan sonra/);
   assert.match(
     calculateQuote("standart", 50, "intro").savingsLabel,

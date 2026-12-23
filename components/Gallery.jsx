@@ -61,13 +61,13 @@ export default function Gallery() {
         </div>
         <div className="posters">
           <button
-            data-poster="/assets/personel.webp"
+            data-poster="/assets/personel-tanisma.webp"
             aria-label="Personel yemeği afişini büyüt"
           >
             <img
               loading="lazy"
-              src="/assets/personel.webp"
-              alt="İlk hafta Standart 149 TL + KDV, Premium 179 TL + KDV"
+              src="/assets/personel-tanisma.webp"
+              alt="İlk hafta Standart 179 TL + KDV, Premium 209 TL + KDV"
               width={1080}
               height={1440}
               decoding="async"
@@ -75,26 +75,26 @@ export default function Gallery() {
             <span>Personel tanışma paketi →</span>
           </button>
           <button
-            data-poster="/assets/mevlut.webp"
+            data-poster="/assets/mevlut-afis.webp"
             aria-label="Mevlüt menüsü afişini büyüt"
           >
             <img
               loading="lazy"
-              src="/assets/mevlut.webp"
+              src="/assets/mevlut-afis.webp"
               alt="Mevlüt menüleri ve fiyatları"
-              width={864}
-              height={1536}
+              width={1080}
+              height={1440}
               decoding="async"
             />
             <span>Mevlüt menüleri →</span>
           </button>
           <button
-            data-poster="/assets/organizasyon.webp"
+            data-poster="/assets/organizasyon-afis.webp"
             aria-label="Organizasyon afişini büyüt"
           >
             <img
               loading="lazy"
-              src="/assets/organizasyon.webp"
+              src="/assets/organizasyon-afis.webp"
               alt="Düğün nişan ve fuar catering hizmetleri"
               width={1280}
               height={853}

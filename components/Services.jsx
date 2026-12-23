@@ -65,7 +65,7 @@ export default function Services() {
           <Link href="/organizasyon-catering/" className="service">
             <div className="service-photo event">
               <img
-                src="/assets/organizasyon.webp"
+                src="/assets/organizasyon-afis.webp"
                 alt="Düğün, nişan, fuar ve özel gün davet organizasyonu catering hizmeti"
                 loading="lazy"
                 width={1280}

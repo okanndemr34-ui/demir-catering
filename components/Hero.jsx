@@ -56,7 +56,7 @@ export default function Hero() {
             <div>
               Tanışma paketi{" "}
               <strong>
-                149 <small>TL + KDV</small>
+                179 <small>TL + KDV</small>
               </strong>
             </div>
             <p>
