@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { serviceList } from "../lib/services";
+import { areaPageList } from "../lib/area-pages";
 
 export default function Footer() {
   return (
@@ -30,7 +31,7 @@ export default function Footer() {
         </div>
         <nav className="footer-links" aria-label="Hizmet sayfaları">
           <Link href="/">Ana Sayfa</Link>
-          {serviceList.map((service) => (
+          {[...serviceList, ...areaPageList].map((service) => (
             <Link key={service.slug} href={service.path}>
               {service.label}
             </Link>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { preload } from "react-dom";
 import Header from "./Header";
 import Regions from "./Regions";
+import AreaSection from "./AreaSection";
 import QuoteIntro from "./QuoteIntro";
 import QuoteForm from "./QuoteForm";
 import Footer from "./Footer";
@@ -9,16 +10,23 @@ import MobileBar from "./MobileBar";
 import { PackageSelectArea, QuoteProvider } from "./QuoteProvider";
 import { faq } from "../lib/faq";
 import { serviceList } from "../lib/services";
+import { areaPageList } from "../lib/area-pages";
 import { buildServiceStructuredData } from "../lib/seo";
 
-/** Üç hizmet landing sayfası için ortak statik sayfa şablonu. */
+/** Hizmet ve bölge landing sayfaları için ortak statik sayfa şablonu. */
 export default function ServicePage({ service, panel }) {
   preload(service.image, { as: "image", fetchPriority: "high" });
   const schema = buildServiceStructuredData(service);
-  const serviceFaqs = service.faqIndexes.map((i) => faq[i]).filter(Boolean);
-  const otherServices = serviceList.filter(
-    (item) => item.slug !== service.slug,
-  );
+  const serviceFaqs = [
+    ...(service.faqs ?? []),
+    ...service.faqIndexes.map((i) => faq[i]).filter(Boolean),
+  ];
+  // Bölge sayfaları yalnızca personel yemeği sayfalarıyla karşılıklı bağlanır
+  const isPersonnel = service.slug === "personel-yemegi" || service.area;
+  const otherServices = [
+    ...(isPersonnel ? areaPageList : []),
+    ...serviceList,
+  ].filter((item) => item.slug !== service.slug);
 
   return (
     <>
@@ -40,6 +48,14 @@ export default function ServicePage({ service, panel }) {
               <nav className="breadcrumb" aria-label="Sayfa yolu">
                 <Link href="/">Ana Sayfa</Link>
                 <span aria-hidden="true">/</span>
+                {service.parent && (
+                  <>
+                    <Link href={service.parent.path}>
+                      {service.parent.label}
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                  </>
+                )}
                 <span aria-current="page">{service.label}</span>
               </nav>
               <p className="eyebrow">{service.eyebrow}</p>
@@ -73,12 +89,16 @@ export default function ServicePage({ service, panel }) {
 
           <Regions />
 
+          {service.local && <AreaSection local={service.local} />}
+
           {/* İlgili hizmetin mevcut fiyat / menü paneli */}
           <section id="paketler" className="section menu-section">
             <div className="section-head">
               <div>
                 <p className="eyebrow">MENÜLER &amp; FİYATLAR</p>
-                <h2>{service.label} paketleri.</h2>
+                <h2>
+                  {service.packagesTitle ?? `${service.label} paketleri.`}
+                </h2>
               </div>
               <p>
                 Paket seçin, kişi sayınıza göre tahmini tutarı aşağıda anında
@@ -90,7 +110,7 @@ export default function ServicePage({ service, panel }) {
 
           <section id="teklif" className="section quote">
             <QuoteIntro />
-            <QuoteForm />
+            <QuoteForm defaultRegion={service.area} />
           </section>
 
           {/* Hizmete ilgili sık sorulan sorular */}

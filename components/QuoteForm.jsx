@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useQuote } from "./QuoteProvider";
 import { calculateQuote } from "../lib/pricing";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
-export default function QuoteForm() {
+export default function QuoteForm({ defaultRegion = "" }) {
   const { selected, setSelected, period, setPeriod } = useQuote();
   const [people, setPeople] = useState("50");
   const [today, setToday] = useState("");
@@ -92,7 +92,7 @@ export default function QuoteForm() {
         </label>
         <label className="full">
           Hizmet bölgesi
-          <select name="region" required>
+          <select name="region" required defaultValue={defaultRegion}>
             <option value="">Bölgenizi seçin</option>
             <option>Beylikdüzü</option>
             <option>Hadımköy</option>
