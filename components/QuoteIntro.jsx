@@ -11,10 +11,7 @@ export default function QuoteIntro() {
         <p>
           Bilgilerinizi doldurun, talebinizi WhatsApp üzerinden bize iletin.
         </p>
-        <a className="phone" href="tel:+905305563261">
-          0530 556 32 61 →
-        </a>
-        <a className="phone second-phone" href="tel:+905342736607">
+        <a className="phone" href="tel:+905342736607">
           0534 273 66 07 →
         </a>
         <div className="quote-note">

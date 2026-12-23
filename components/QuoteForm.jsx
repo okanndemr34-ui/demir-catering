@@ -103,13 +103,6 @@ export default function QuoteForm() {
           </select>
         </label>
         <label className="full">
-          WhatsApp iletişim hattı
-          <select name="contact" id="contact">
-            <option value="905305563261">0530 556 32 61</option>
-            <option value="905342736607">0534 273 66 07</option>
-          </select>
-        </label>
-        <label className="full">
           Ek notlar <span>(isteğe bağlı)</span>
           <textarea
             name="notes"

@@ -15,15 +15,12 @@ export default function Footer() {
             </h2>
           </div>
           <div>
-            <a className="footer-phone" href="tel:+905305563261">
-              0530 556 32 61 →
-            </a>
             <a className="footer-phone" href="tel:+905342736607">
               0534 273 66 07 →
             </a>
             <a
               className="text-link"
-              href="https://wa.me/905305563261"
+              href="https://wa.me/905342736607"
               target="_blank"
               rel="noopener"
             >

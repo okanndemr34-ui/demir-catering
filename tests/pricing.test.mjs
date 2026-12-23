@@ -33,7 +33,6 @@ test("Savings, tax and chosen phone survive WhatsApp encoding", () => {
         people: "50",
         date: "2026-12-10",
         region: "Beylikdüzü",
-        contact: "905342736607",
         notes: "İki vardiya",
       },
       q,

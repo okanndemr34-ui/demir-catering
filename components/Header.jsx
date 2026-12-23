@@ -8,7 +8,6 @@ export default function Header() {
       <div className="topline">
         <span>İstanbul Avrupa Yakası · Toplu yemek &amp; organizasyon</span>
         <div className="top-phones">
-          <a href="tel:+905305563261">0530 556 32 61 →</a>
           <a href="tel:+905342736607">0534 273 66 07 →</a>
         </div>
       </div>
