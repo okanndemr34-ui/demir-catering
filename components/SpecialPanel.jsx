@@ -1,35 +1,39 @@
-export default function SpecialPanel() {
+import EventPhotos from "./EventPhotos";
+
+const steps = [
+  ["Tarih ve yer", "Davetin günü, saati ve adresi"],
+  ["Kişi sayısı", "Yaklaşık sayı yeterli, sonra netleşir"],
+  ["Menü", "İstediğiniz yemekler, tatlı ve içecekler"],
+  ["Servis", "Yalnız teslimat mı, kurulum ve servis de mi"],
+];
+
+export default function SpecialPanel({ photos = true }) {
   return (
-    <>
-      <div
-        id="ozel-panel"
-        role="tabpanel"
-        aria-labelledby="ozel-tab"
-        className="panel"
-      >
-        <div className="custom-event">
-          <img
-            src="/assets/organizasyon-afis.webp"
-            alt="Demir Catering düğün, nişan ve fuar catering tanıtımı"
-            loading="lazy"
-            width={1280}
-            height={853}
-            decoding="async"
-          />
-          <div>
-            <p className="eyebrow">SİZİN GÜNÜNÜZ, SİZİN MENÜNÜZ</p>
-            <h3>Her detay size özel.</h3>
-            <p>
-              Düğün, nişan, söz, doğum günü veya fuar. Tarih, konum, kişi sayısı
-              ve menü tercihinizi paylaşın; organizasyonunuza özel fiyat
-              hazırlayalım.
-            </p>
-            <button className="button" data-package="ozel" data-select="ozel">
-              Organizasyon teklifi alın →
-            </button>
-          </div>
-        </div>
+    <div className={`panel custom-event ${photos ? "" : "solo"}`}>
+      {photos && <EventPhotos />}
+      <div>
+        <h3>Fiyatı davetinize göre çıkarıyoruz.</h3>
+        <p>
+          Düğün, nişan, söz, doğum günü, fuar veya şirket yemeği. Şu dört
+          bilgiyi yazın, size özel teklif hazırlayalım.
+        </p>
+        <dl className="needs">
+          {steps.map(([title, text]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <button
+          type="button"
+          className="button"
+          data-package="ozel"
+          data-select="ozel"
+        >
+          Davetim için teklif alın
+        </button>
       </div>
-    </>
+    </div>
   );
 }

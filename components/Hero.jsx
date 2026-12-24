@@ -1,74 +1,56 @@
-import { preload } from "react-dom";
+import Picture from "./Picture";
+import { ArrowIcon, PhoneIcon } from "./Icons";
+import { images } from "../lib/images";
+import { packages } from "../lib/catalog";
+import { site } from "../lib/site";
+
 export default function Hero() {
-  preload("/assets/personel-sunum.webp", {
-    as: "image",
-    fetchPriority: "high",
-  });
   return (
-    <>
-      <section className="hero">
+    <section className="hero">
+      <div className="hero-media">
+        <Picture
+          image={images.personel}
+          sizes="(max-width: 900px) 100vw, 62vw"
+          priority
+        />
+      </div>
+      <div className="wrap hero-body">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span></span> DEMİR CATERING · İSTANBUL AVRUPA YAKASI
-          </p>
           <h1>
-            Beylikdüzü’nden
-            <br />
-            Avrupa Yakası’na,
-            <br />
-            <em>özenli catering.</em>
+            <span className="kicker">
+              Demir Catering: Beylikdüzü personel yemeği
+            </span>
+            Ekibiniz <em>iyi yesin.</em>
           </h1>
-          <p className="intro">
-            İş yerinizde günlük personel yemeği, mevlüt ve özel günlerinizde hep
-            yanınızda. Kalabalık sofraların lezzetini birlikte planlayalım.
+          <p className="lead">
+            Fabrika, atölye ve ofisinize her gün çorbası, ana yemeği ve yardımcı
+            yemeğiyle tam bir öğün. Mevlüt, düğün ve fuar yemeklerinizi de biz
+            hazırlayalım.
           </p>
           <div className="actions">
-            <a className="button" href="#menuler">
-              Menüleri keşfedin <span>→</span>
+            <a className="button" href="#teklif">
+              Teklif alın <ArrowIcon />
             </a>
-            <a className="text-link" href="#teklif">
-              Size özel teklif alın →
+            <a className="button ghost" href={site.phone.href}>
+              <PhoneIcon /> {site.phone.label}
             </a>
-          </div>
-          <div className="hero-foot">
-            <span>PERSONEL YEMEĞİ</span>
-            <i></i>
-            <span>MEVLÜT</span>
-            <i></i>
-            <span>ORGANİZASYON</span>
           </div>
         </div>
-        <div className="hero-photo">
-          <img
-            className="hero-img"
-            src="/assets/personel-sunum.webp"
-            alt="Pilav, ana yemek ve salatadan oluşan örnek personel yemeği sunumu"
-            width={1280}
-            height={853}
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="photo-top">
-            HER SOFRAYA AYNI ÖZEN <span>✦</span>
-          </div>
-          <div className="offer">
-            <span>İŞLETMELERE ÖZEL · İLK HAFTA</span>
-            <div>
-              Tanışma paketi{" "}
-              <strong>
-                179 <small>TL + KDV</small>
-              </strong>
-            </div>
-            <p>
-              Standart paket · Kişi başı{" "}
-              <a href="#menuler" aria-label="Tanışma paketi detayları">
-                →
-              </a>
-            </p>
-          </div>
-          <small className="example">Örnek sunum</small>
+        <div className="hero-prices">
+          <p>İlk hafta tanışma fiyatı, kişi başı</p>
+          <a href="#menuler" className="chip-price paper">
+            <span>Standart</span>
+            <strong>{packages.standart.price}</strong>
+            <small>TL + KDV</small>
+          </a>
+          <a href="#menuler" className="chip-price red">
+            <span>Premium</span>
+            <strong>{packages.premium.price}</strong>
+            <small>TL + KDV</small>
+          </a>
         </div>
-      </section>
-    </>
+      </div>
+      <small className="photo-note">Örnek sunum</small>
+    </section>
   );
 }

@@ -1,26 +1,26 @@
+import { site } from "../lib/site";
+import { ChatIcon, PhoneIcon } from "./Icons";
+
 export default function QuoteIntro() {
   return (
-    <>
-      <div className="quote-copy">
-        <p className="eyebrow">04 / SİZE ÖZEL TEKLİF</p>
-        <h2>
-          Catering teklifiniz için
-          <br />
-          ilk adımı atalım.
-        </h2>
-        <p>
-          Bilgilerinizi doldurun, talebinizi WhatsApp üzerinden bize iletin.
-        </p>
-        <a className="phone" href="tel:+905342736607">
-          0534 273 66 07 →
+    <div className="quote-copy">
+      <h2>Fiyatınızı şimdi görün.</h2>
+      <p>
+        Formu doldurun, tahmini tutar altta çıksın. Butona basınca WhatsApp hazır
+        mesajla açılır, göndermek size kalır.
+      </p>
+      <p>
+        İş yeri için istiyorsanız vardiya saatini ve haftada kaç gün yemek
+        alacağınızı notlara ekleyin.
+      </p>
+      <div className="contact-lines">
+        <a href={site.phone.href}>
+          <PhoneIcon /> {site.phone.label}
         </a>
-        <div className="quote-note">
-          Bir iş yeri için mi planlıyorsunuz?
-          <br />
-          Vardiya saati ve haftalık hizmet günü sayısını da belirtmeyi
-          unutmayın.
-        </div>
+        <a href={site.whatsapp} target="_blank" rel="noopener">
+          <ChatIcon /> WhatsApp’tan yazın
+        </a>
       </div>
-    </>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
 export const metadata = {
@@ -11,9 +12,10 @@ export const metadata = {
 export default function CookiePage() {
   return (
     <>
-      <main id="icerik" className="section legal">
+      <Header ctaHref="/#teklif" />
+      <main id="icerik" className="section wrap legal">
         <nav className="breadcrumb" aria-label="Sayfa yolu">
-          <Link href="/">Ana Sayfa</Link>
+          <Link href="/">Ana sayfa</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Çerez ve gizlilik</span>
         </nav>
@@ -71,7 +73,7 @@ export default function CookiePage() {
           İzninizi istediğiniz an geri alabilirsiniz. Reddettiğinizde ölçüm
           durur ve Google Analytics çerezleri tarayıcınızdan silinir.
         </p>
-        <button type="button" className="button outline" data-cookie-settings>
+        <button type="button" className="button ghost" data-cookie-settings>
           Çerez tercihlerini aç
         </button>
 

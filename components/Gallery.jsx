@@ -1,129 +1,78 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+
+const posters = [
+  {
+    name: "afis-personel",
+    title: "Personel yemeği",
+    alt: "Personel yemeği afişi: ilk hafta Standart 179 TL + KDV, Premium 209 TL + KDV",
+  },
+  {
+    name: "afis-mevlut",
+    title: "Mevlüt menüleri",
+    alt: "Mevlüt afişi: tavuklu pilav 169 ve 219 TL, kavurmalı pilav 289 ve 319 TL, KDV dahil",
+  },
+  {
+    name: "afis-organizasyon",
+    title: "Düğün, nişan ve fuar",
+    alt: "Davet yemekleri afişi: düğün, nişan, doğum günü ve fuar için özel teklif",
+  },
+];
+
 export default function Gallery() {
   const dialog = useRef(null);
-  const trigger = useRef(null);
   const [poster, setPoster] = useState(null);
   useEffect(() => {
-    if (poster) dialog.current.showModal();
+    if (poster && !dialog.current.open) dialog.current.showModal();
   }, [poster]);
-  function open(e) {
-    const button = e.target.closest("[data-poster]");
-    if (button) {
-      trigger.current = button;
-      setPoster(button.dataset.poster);
-    }
-  }
-  function close() {
-    dialog.current.close();
-    setPoster(null);
-    trigger.current?.focus();
-  }
   return (
-    <>
-      <section className="section gallery" onClick={open}>
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">DEMİR CATERING'DEN</p>
-            <h2>Menülerimize yakından bakın.</h2>
-          </div>
-          <p>Güncel tanıtımlarımız ve örnek sunumlarımız.</p>
-        </div>
-        <div className="new-food-gallery">
+    <section className="section wrap">
+      <div className="section-head">
+        <h2>Afişlerimiz</h2>
+        <p>Büyütmek için dokunun. İş yerinizde veya WhatsApp’ta paylaşın.</p>
+      </div>
+      <div className="posters">
+        {posters.map((item) => (
           <button
-            data-poster="/assets/personel-sunum.webp"
-            aria-label="Yeni personel yemeği sunumunu büyüt"
+            type="button"
+            key={item.name}
+            onClick={() => setPoster(item)}
+            aria-label={`${item.title} afişini büyüt`}
           >
             <img
-              src="/assets/personel-sunum.webp"
-              alt="Üç gözlü kapta personel yemeği örnek sunumu"
-              loading="lazy"
-              width={1280}
-              height={853}
-              decoding="async"
-            />
-            <span>Personel yemeği · Örnek sunum →</span>
-          </button>
-          <button
-            data-poster="/assets/mevlut-sunum.webp"
-            aria-label="Yeni mevlüt yemeği sunumunu büyüt"
-          >
-            <img
-              src="/assets/mevlut-sunum.webp"
-              alt="Üç gözlü kapta mevlüt menüsü örnek sunumu"
-              loading="lazy"
-              width={1280}
-              height={853}
-              decoding="async"
-            />
-            <span>Mevlüt menüsü · Örnek sunum →</span>
-          </button>
-        </div>
-        <div className="posters">
-          <button
-            data-poster="/assets/personel-tanisma.webp"
-            aria-label="Personel yemeği afişini büyüt"
-          >
-            <img
-              loading="lazy"
-              src="/assets/personel-tanisma.webp"
-              alt="İlk hafta Standart 179 TL + KDV, Premium 209 TL + KDV"
+              src={`/assets/${item.name}-480.webp`}
+              srcSet={`/assets/${item.name}-480.webp 480w, /assets/${item.name}.webp 1080w`}
+              sizes="(max-width: 760px) 70vw, 380px"
+              alt={item.alt}
               width={1080}
               height={1440}
-              decoding="async"
-            />
-            <span>Personel tanışma paketi →</span>
-          </button>
-          <button
-            data-poster="/assets/mevlut-afis.webp"
-            aria-label="Mevlüt menüsü afişini büyüt"
-          >
-            <img
               loading="lazy"
-              src="/assets/mevlut-afis.webp"
-              alt="Mevlüt menüleri ve fiyatları"
-              width={1080}
-              height={1440}
               decoding="async"
             />
-            <span>Mevlüt menüleri →</span>
           </button>
-          <button
-            data-poster="/assets/organizasyon-afis.webp"
-            aria-label="Organizasyon afişini büyüt"
-          >
-            <img
-              loading="lazy"
-              src="/assets/organizasyon-afis.webp"
-              alt="Düğün nişan ve fuar catering hizmetleri"
-              width={1280}
-              height={853}
-              decoding="async"
-            />
-            <span>Özel gün &amp; organizasyon →</span>
-          </button>
-        </div>
-      </section>
+        ))}
+      </div>
       <dialog
         ref={dialog}
         id="poster-dialog"
-        aria-label="Demir Catering afişi"
-        onCancel={close}
+        aria-label={poster ? `${poster.title} afişi` : "Afiş"}
+        onClose={() => setPoster(null)}
         onClick={(e) => {
-          if (e.target === e.currentTarget) close();
+          if (e.target === e.currentTarget) dialog.current.close();
         }}
       >
-        <button id="close-dialog" onClick={close} aria-label="Afişi kapat">
-          Kapat ×
+        <button type="button" onClick={() => dialog.current.close()}>
+          Kapat
         </button>
         {poster && (
           <img
-            id="poster-image"
-            src={poster}
-            alt="Demir Catering tanıtım afişi"
+            src={`/assets/${poster.name}.webp`}
+            alt={poster.alt}
+            width={1080}
+            height={1440}
           />
         )}
       </dialog>
-    </>
+    </section>
   );
 }

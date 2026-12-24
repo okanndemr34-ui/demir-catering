@@ -1,6 +1,6 @@
 # Demir Catering — Next.js kaynak kodu
 
-Mevcut siyah/kırmızı tasarım ve tüm kampanya/iletişim bilgileri korunarak Next.js App Router ile hazırlanmıştır. Sunucuya ihtiyaç duymayan statik çıktı üretir.
+Next.js App Router ile hazırlanmıştır. Sunucuya ihtiyaç duymayan statik çıktı üretir.
 
 ## Çalıştırma
 
@@ -23,9 +23,10 @@ npm run build
 - `lib/pricing.js`: kişi aralıkları, tanışma/normal tarife ve tasarruf hesabı.
 - `lib/whatsapp.js`: mesaj oluşturma ve güvenli hedef numarası seçimi.
 - `lib/seo.js`: doğrulanmış işletme bilgileriyle Organization, Service ve FAQ yapılandırılmış verileri.
-- `styles/site.css`: korunmuş mevcut tasarım.
-- `styles/mobile.css`: dar ekran, form, tablo ve güvenli alan düzeltmeleri.
-- `public/assets/`: özgün logo, afişler ve örnek yemek sunumları.
+- `lib/images.js`: görsellerin dosya adı, gerçek boyutu ve ekrana göre kopyaları.
+- `lib/weekly-menu.js`: sitede gösterilen örnek haftalık menü.
+- `styles/site.css`: tasarımın tamamı (renkler, yazı tipleri, telefon düzeni).
+- `public/assets/`: logo, yemek ve davet görselleri, afişler; `fonts/` Anton ve Barlow (SIL OFL 1.1).
 - `tests/`: tarife sınırları ve WhatsApp mesaj testleri.
 
 ## İçerik ve SEO
@@ -34,6 +35,6 @@ Alan adı değişirse `lib/site.js` içindeki `url` alanını güncelleyin; cano
 
 Fiyatlar `lib/catalog.js` içindedir; fiyat kartları ve hesaplayıcı bu tek kaynaktan beslenir. SSS metinleri ve SSS şeması `lib/faq.js` kaynağını paylaşır. Form veri saklamaz; WhatsApp mesajını hazırlar, son gönderimi ziyaretçi yapar.
 
-## Tasarımın korunması
+## Tasarım
 
-Masaüstü düzeni, renkler, fontlar, görseller, bölüm sırası ve çapalar korunmuştur. Mobilde form elemanlarının minimum genişliği, 320–380 px düzen, sabit alt çubuğun iOS güvenli alanı ve galeri penceresinin ekran sınırları iyileştirilmiştir.
+Siyah zemin, kırmızı ve beyaz. Başlıklar Anton, etiketler Barlow Condensed, metin Barlow; afişlerle aynı yazı ailesi. Fotoğraflar 3:2 oranında durur, afişler 3:4 oranında ve kırpılmadan gösterilir. Fotoğrafların üzerine yazı gömülmez.

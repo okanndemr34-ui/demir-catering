@@ -1,46 +1,33 @@
+const steps = [
+  [
+    "Bize yazın",
+    "Hizmet türünü, tarihi, yeri ve kişi sayısını WhatsApp’tan gönderin ya da arayın.",
+  ],
+  [
+    "Teklifinizi alın",
+    "Menüyü, teslimat saatini, servisi ve fiyatı birlikte netleştiririz.",
+  ],
+  [
+    "Sofra kurulsun",
+    "Siz onaylayınca hazırlığı ve teslimat saatini planlarız.",
+  ],
+];
+
 export default function Process() {
   return (
-    <>
-      <section id="nasil" className="section process">
-        <div>
-          <p className="eyebrow">03 / SÜREÇ</p>
-          <h2>
-            Siz misafirlerinize
-            <br />
-            vakit ayırın.
-          </h2>
-          <p>Yemek planını birlikte kolaylaştıralım.</p>
-        </div>
-        <ol>
-          <li>
-            <span>01</span>
-            <div>
-              <h3>İhtiyacınızı paylaşın</h3>
-              <p>Hizmet türü, tarih, konum ve kişi sayısını bize iletin.</p>
-            </div>
+    <section id="nasil" className="section wrap">
+      <div className="section-head">
+        <h2>Nasıl çalışır?</h2>
+      </div>
+      <ol className="process">
+        {steps.map(([title, text], i) => (
+          <li key={title}>
+            <span aria-hidden="true">{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
           </li>
-          <li>
-            <span>02</span>
-            <div>
-              <h3>Menünüzü netleştirelim</h3>
-              <p>
-                Menü, servis, teslimat ve fiyat detaylarını birlikte
-                belirleyelim.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span>03</span>
-            <div>
-              <h3>Sofranızı planlayalım</h3>
-              <p>
-                Onayınızın ardından hazırlık ve teslimat saatini organize
-                edelim.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </section>
-    </>
+        ))}
+      </ol>
+    </section>
   );
 }

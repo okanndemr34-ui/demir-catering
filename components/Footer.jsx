@@ -5,44 +5,51 @@ import { site } from "../lib/site";
 
 export default function Footer() {
   return (
-    <>
-      <footer id="iletisim">
+    <footer id="iletisim" className="site-footer">
+      <div className="wrap">
         <div className="footer-top">
-          <div>
-            <p className="eyebrow">BİR TELEFON KADAR YAKINIZ</p>
-            <h2>
-              Güzel sofralarda
-              <br />
-              buluşalım.
-            </h2>
+          <div className="footer-brand">
+            <img
+              src="/assets/logo.webp"
+              alt="Demir Catering logosu"
+              width={192}
+              height={192}
+              loading="lazy"
+              decoding="async"
+            />
+            <p>
+              Beylikdüzü, Esenyurt, Hadımköy, Büyükçekmece ve Avcılar’da
+              personel, mevlüt ve davet yemeği.
+            </p>
           </div>
-          <div>
-            <a className="footer-phone" href="tel:+905342736607">
-              0534 273 66 07 →
+          <nav aria-label="Hizmet sayfaları">
+            <h2>Hizmetler</h2>
+            {serviceList.map((s) => (
+              <Link key={s.slug} href={s.path}>
+                {s.label}
+              </Link>
+            ))}
+            {areaPageList.map((s) => (
+              <Link key={s.slug} href={s.path}>
+                {s.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="footer-contact">
+            <h2>Bize ulaşın</h2>
+            <a className="footer-phone" href={site.phone.href}>
+              {site.phone.label}
             </a>
-            <a
-              className="text-link"
-              href="https://wa.me/905342736607"
-              target="_blank"
-              rel="noopener"
-            >
-              WhatsApp üzerinden bize yazın →
+            <a href={site.whatsapp} target="_blank" rel="noopener">
+              WhatsApp’tan yazın
+            </a>
+            <a href={site.instagram.href} target="_blank" rel="noopener">
+              Instagram: {site.instagram.label}
             </a>
           </div>
         </div>
-        <nav className="footer-links" aria-label="Hizmet sayfaları">
-          <Link href="/">Ana Sayfa</Link>
-          {[...serviceList, ...areaPageList].map((service) => (
-            <Link key={service.slug} href={service.path}>
-              {service.label}
-            </Link>
-          ))}
-        </nav>
         <div className="footer-bottom">
-          <span>
-            © <span>{new Date().getFullYear()}</span> Demir Catering
-          </span>
-          <span>Beylikdüzü · Hadımköy · Esenyurt · Büyükçekmece · Avcılar</span>
+          <span>© {new Date().getFullYear()} Demir Catering</span>
           {site.analyticsId && (
             <span className="cookie-links">
               <Link href="/cerez-ve-gizlilik/">Çerez ve gizlilik</Link>
@@ -51,9 +58,8 @@ export default function Footer() {
               </button>
             </span>
           )}
-          <a href="#">Başa dön ↑</a>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

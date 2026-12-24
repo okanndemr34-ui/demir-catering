@@ -1,24 +1,21 @@
 /** Bölge sayfalarına özel anlatım, örnek hesap ve teklif hazırlık listesi. */
 export default function AreaSection({ local }) {
   return (
-    <section className="section area-section">
+    <section className="section wrap">
       <div className="section-head">
-        <div>
-          <p className="eyebrow">{local.eyebrow}</p>
-          <h2>{local.heading}</h2>
-        </div>
+        <h2>{local.heading}</h2>
         <p>{local.lead}</p>
       </div>
       <div className="area-cards">
         {local.cards.map(({ title, text }) => (
-          <article key={title} className="area-card">
+          <article key={title}>
             <h3>{title}</h3>
             <p>{text}</p>
           </article>
         ))}
       </div>
       <div className="area-details">
-        <div className="area-example">
+        <div>
           <h3>{local.exampleTitle}</h3>
           <table className="rate-table">
             <thead>
@@ -40,11 +37,11 @@ export default function AreaSection({ local }) {
               ))}
             </tbody>
           </table>
-          <p className="area-note">{local.exampleNote}</p>
+          <p className="note">{local.exampleNote}</p>
         </div>
-        <div className="area-checklist">
+        <div>
           <h3>{local.checklistTitle}</h3>
-          <ul className="service-highlights">
+          <ul className="contents">
             {local.checklist.map((item) => (
               <li key={item}>{item}</li>
             ))}

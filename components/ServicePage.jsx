@@ -1,28 +1,33 @@
 import Link from "next/link";
-import { preload } from "react-dom";
 import Header from "./Header";
-import Regions from "./Regions";
 import AreaSection from "./AreaSection";
-import QuoteIntro from "./QuoteIntro";
-import QuoteForm from "./QuoteForm";
+import EventPhotos from "./EventPhotos";
+import Faq from "./Faq";
 import Footer from "./Footer";
 import MobileBar from "./MobileBar";
+import Picture from "./Picture";
+import QuoteForm from "./QuoteForm";
+import QuoteIntro from "./QuoteIntro";
+import WeeklyMenu from "./WeeklyMenu";
+import { ArrowIcon, PhoneIcon } from "./Icons";
 import { PackageSelectArea, QuoteProvider } from "./QuoteProvider";
 import { faq } from "../lib/faq";
+import { images } from "../lib/images";
 import { serviceList } from "../lib/services";
 import { areaPageList } from "../lib/area-pages";
 import { buildServiceStructuredData } from "../lib/seo";
+import { site } from "../lib/site";
 
-/** Hizmet ve bölge landing sayfaları için ortak statik sayfa şablonu. */
+/** Hizmet ve bölge sayfaları için ortak şablon. */
 export default function ServicePage({ service, panel }) {
-  preload(service.image, { as: "image", fetchPriority: "high" });
   const schema = buildServiceStructuredData(service);
   const serviceFaqs = [
     ...(service.faqs ?? []),
     ...service.faqIndexes.map((i) => faq[i]).filter(Boolean),
   ];
-  // Bölge sayfaları yalnızca personel yemeği sayfalarıyla karşılıklı bağlanır
+  const isEvent = service.slug === "organizasyon-catering";
   const isPersonnel = service.slug === "personel-yemegi" || service.area;
+  // Bölge sayfaları yalnızca personel yemeği sayfalarıyla karşılıklı bağlanır
   const otherServices = [
     ...(isPersonnel ? areaPageList : []),
     ...serviceList,
@@ -42,110 +47,84 @@ export default function ServicePage({ service, panel }) {
       <Header />
       <QuoteProvider initialSelected={service.defaultPackage}>
         <main id="icerik">
-          {/* Hizmet tanıtım ve odak anahtar kelime bölümü */}
-          <section className="section service-hero">
-            <div>
-              <nav className="breadcrumb" aria-label="Sayfa yolu">
-                <Link href="/">Ana Sayfa</Link>
-                <span aria-hidden="true">/</span>
-                {service.parent && (
-                  <>
-                    <Link href={service.parent.path}>
-                      {service.parent.label}
-                    </Link>
-                    <span aria-hidden="true">/</span>
-                  </>
-                )}
-                <span aria-current="page">{service.label}</span>
-              </nav>
-              <p className="eyebrow">{service.eyebrow}</p>
-              <h1>{service.h1}</h1>
-              <p className="intro">{service.intro}</p>
-              <ul className="service-highlights">
-                {service.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="actions">
-                <a className="button" href="#teklif">
-                  WhatsApp teklif alın <span>→</span>
-                </a>
-                <a className="text-link" href="#paketler">
-                  Menü ve fiyatları inceleyin →
-                </a>
+          <section className={`hero service-hero ${isEvent ? "event" : ""}`}>
+            {!isEvent && (
+              <div className="hero-media">
+                <Picture
+                  image={{ ...images[service.photo], alt: service.imageAlt }}
+                  sizes="(max-width: 900px) 100vw, 62vw"
+                  priority
+                />
               </div>
+            )}
+            <div className="wrap hero-body">
+              <div className="hero-copy">
+                <nav className="breadcrumb" aria-label="Sayfa yolu">
+                  <Link href="/">Ana sayfa</Link>
+                  <span aria-hidden="true">/</span>
+                  {service.parent && (
+                    <>
+                      <Link href={service.parent.path}>
+                        {service.parent.label}
+                      </Link>
+                      <span aria-hidden="true">/</span>
+                    </>
+                  )}
+                  <span aria-current="page">{service.label}</span>
+                </nav>
+                <h1>
+                  {service.h1[0]} <em>{service.h1[1]}</em>
+                </h1>
+                <p className="lead">{service.intro}</p>
+                <ul className="contents">
+                  {service.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="actions">
+                  <a className="button" href="#teklif">
+                    Teklif alın <ArrowIcon />
+                  </a>
+                  <a className="button ghost" href={site.phone.href}>
+                    <PhoneIcon /> {site.phone.label}
+                  </a>
+                </div>
+              </div>
+              {isEvent && <EventPhotos priority />}
             </div>
-            <div className="service-hero-media">
-              <img
-                src={service.image}
-                alt={service.imageAlt}
-                width={1280}
-                height={853}
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
+            {!isEvent && <small className="photo-note">Örnek sunum</small>}
           </section>
-
-          <Regions />
 
           {service.local && <AreaSection local={service.local} />}
 
-          {/* İlgili hizmetin mevcut fiyat / menü paneli */}
-          <section id="paketler" className="section menu-section">
+          <section id="paketler" className="section wrap">
             <div className="section-head">
-              <div>
-                <p className="eyebrow">MENÜLER &amp; FİYATLAR</p>
-                <h2>
-                  {service.packagesTitle ?? `${service.label} paketleri.`}
-                </h2>
-              </div>
-              <p>
-                Paket seçin, kişi sayınıza göre tahmini tutarı aşağıda anında
-                hesaplayıp WhatsApp’tan teklif isteyin.
-              </p>
+              <h2>{service.packagesTitle}</h2>
+              <p>{service.packagesText}</p>
             </div>
             <PackageSelectArea>{panel}</PackageSelectArea>
           </section>
 
-          <section id="teklif" className="section quote">
-            <QuoteIntro />
-            <QuoteForm defaultRegion={service.area} />
-          </section>
+          {service.slug === "personel-yemegi" && <WeeklyMenu full />}
 
-          {/* Hizmete ilgili sık sorulan sorular */}
-          <section className="section faq">
-            <div>
-              <p className="eyebrow">MERAK EDİLENLER</p>
-              <h2>
-                {service.label} hakkında
-                <br />
-                sık sorulanlar.
-              </h2>
-            </div>
-            <div>
-              {serviceFaqs.map(({ question, answer }) => (
-                <details key={question}>
-                  <summary>{question}</summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
+          <section id="teklif" className="quote">
+            <div className="wrap section">
+              <QuoteIntro />
+              <QuoteForm defaultRegion={service.area} />
             </div>
           </section>
 
-          {/* Diğer hizmet sayfalarına iç bağlantılar */}
-          <section className="section other-services">
-            <p className="eyebrow">DİĞER CATERING HİZMETLERİMİZ</p>
-            <div className="other-services-grid">
+          <Faq title={service.faqTitle} items={serviceFaqs} />
+
+          <section className="section wrap">
+            <div className="section-head">
+              <h2>Diğer hizmetlerimiz</h2>
+            </div>
+            <div className="other-services">
               {otherServices.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={item.path}
-                  className="other-service-card"
-                >
+                <Link key={item.slug} href={item.path}>
                   <h3>{item.label}</h3>
-                  <p>{item.intro}</p>
-                  <span>İncele →</span>
+                  <p>{item.summary}</p>
                 </Link>
               ))}
             </div>

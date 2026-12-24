@@ -1,55 +1,48 @@
 import { packages } from "../lib/catalog";
-const ranges = ["1–20", "21–50", "51–100"];
+
+const ranges = ["1–20 kişi", "21–50 kişi", "51–100 kişi"];
+const contents = {
+  standart: ["Çorba", "Ana yemek", "Yardımcı yemek", "Salata", "Ekmek ve su"],
+  premium: ["Standart paketteki her şey", "Tatlı", "İçecek"],
+};
+
 export default function PersonnelCard({ type }) {
   const menu = packages[type];
   const premium = type === "premium";
   const savings = menu.regular.map((price) => price - menu.price);
   return (
-    <article className={`price-card ${premium ? "featured" : ""}`}>
-      <p>İLK HAFTAYA ÖZEL TANIŞMA FIRSATI</p>
-      <h3>{premium ? "Premium" : "Standart"} Paket</h3>
-      <div className="price">
-        {menu.price} <span>TL + KDV</span>
-      </div>
-      <p>Kişi başı · İlk hafta</p>
-      <div className="saving-badge">
-        Kişi başı {Math.min(...savings)}–{Math.max(...savings)} TL avantaj
-      </div>
-      <ul>
-        <li>Ana yemek · Yardımcı yemek · Çorba{premium ? " · Salata" : ""}</li>
-        <li>
-          {premium ? "Tatlı · İçecek · Ekmek · Su" : "Salata · Ekmek · Su"}
-        </li>
+    <article className={`price-card ${premium ? "red" : "paper"}`}>
+      <h3>{premium ? "Premium" : "Standart"}</h3>
+      <p className="price">
+        <strong>{menu.price}</strong> TL + KDV
+      </p>
+      <p className="price-note">
+        İlk hafta, kişi başı. Normal fiyata göre {Math.min(...savings)}–
+        {Math.max(...savings)} TL avantajlı.
+      </p>
+      <ul className="contents">
+        {contents[type].map((item) => (
+          <li key={item}>{item}</li>
+        ))}
       </ul>
-      <h4>İlk haftadan sonraki tarife</h4>
       <table className="rate-table">
-        <thead>
-          <tr>
-            <th scope="col">Kişi sayısı</th>
-            <th scope="col">Normal fiyat*</th>
-            <th scope="col">
-              İlk hafta
-              <br />
-              avantajı*
-            </th>
-          </tr>
-        </thead>
+        <caption>İlk haftadan sonra kişi başı</caption>
         <tbody>
           {menu.regular.map((price, i) => (
             <tr key={ranges[i]}>
-              <th scope="row">{ranges[i]} kişi</th>
-              <td>{price} TL</td>
-              <td>{savings[i]} TL</td>
+              <th scope="row">{ranges[i]}</th>
+              <td>{price} TL + KDV</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="rate-note">
-        *Kişi başı, KDV hariç. Avantaj, aynı kişi aralığının normal tarifesine
-        göre hesaplanır.
-      </p>
-      <button className="button" data-package={type} data-select={type}>
-        Tanışma fırsatından yararlanın →
+      <button
+        type="button"
+        className={`button ${premium ? "on-red" : ""}`}
+        data-package={type}
+        data-select={type}
+      >
+        {premium ? "Premium" : "Standart"} için teklif alın
       </button>
     </article>
   );

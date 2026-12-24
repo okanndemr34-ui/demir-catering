@@ -1,90 +1,67 @@
 import Link from "next/link";
+import Picture from "./Picture";
+import { ArrowIcon } from "./Icons";
+import { images } from "../lib/images";
+
+const items = [
+  {
+    href: "/personel-yemegi/",
+    image: images.personel,
+    title: "Personel yemeği",
+    text: "Fabrika, atölye ve ofisler için iş günlerinizde her gün. Kişi sayınıza ve vardiya saatinize göre planlanır, kişi başı fiyat baştan bellidir.",
+    link: "Personel yemeğini inceleyin",
+    note: "Örnek sunum",
+  },
+  {
+    href: "/mevlut-yemegi/",
+    image: images.mevlut,
+    title: "Mevlüt yemeği",
+    text: "Tavuklu veya kavurmalı pilav, su böreği, tatlı, ayran ve su. Kişi başı 169 TL’den başlar, KDV dahildir.",
+    link: "Mevlüt menülerine bakın",
+    note: "Örnek sunum",
+  },
+  {
+    href: "/organizasyon-catering/",
+    image: images.fuar,
+    title: "Düğün, nişan ve fuar",
+    text: "Tarihi, yeri ve kişi sayısını söyleyin. Menüyü birlikte seçelim, davetinize özel fiyat verelim.",
+    link: "Davet yemeklerini görün",
+    note: "Temsili görsel",
+  },
+];
+
 export default function Services() {
   return (
-    <>
-      <section id="hizmetler" className="section">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">01 / HİZMETLERİMİZ</p>
-            <h2>
-              Her buluşmaya özel
-              <br />
-              catering sofrası.
-            </h2>
-          </div>
-          <p>
-            Günlük yemek ihtiyaçlarından hayatınızdaki özel anlara, ihtiyacınıza
-            uygun catering hizmeti.
-          </p>
-        </div>
-        <div className="services">
-          <Link href="/personel-yemegi/" className="service">
-            <div className="service-photo staff">
-              <img
-                src="/assets/personel-sunum.webp"
-                alt="Üç gözlü kapta tavuk sote, pilav ve salata; örnek personel yemeği sunumu"
-                loading="lazy"
-                width={1280}
-                height={853}
-                decoding="async"
+    <section id="hizmetler" className="section wrap">
+      <div className="section-head">
+        <h2>Hangi sofrayı kuralım?</h2>
+        <p>
+          Beylikdüzü, Esenyurt, Hadımköy, Büyükçekmece ve Avcılar’da üç işi
+          yapıyoruz.
+        </p>
+      </div>
+      <div className="services">
+        {items.map((item) => (
+          <article key={item.href} className="service">
+            <div className="service-photo">
+              <Picture
+                image={item.image}
+                sizes="(max-width: 760px) 92vw, (max-width: 1240px) 45vw, 600px"
               />
-              <small>Örnek sunum</small>
+              <small>{item.note}</small>
             </div>
-            <div className="service-title">
-              <span>01</span>
-              <h3>Personel yemeği</h3>
-              <b>→</b>
+            <div className="service-text">
+              <h3>
+                <Link href={item.href}>{item.title}</Link>
+              </h3>
+              <p>{item.text}</p>
+              <span className="more" aria-hidden="true">
+                {item.link} <ArrowIcon />
+              </span>
             </div>
-            <p>
-              Fabrika, atölye ve ofisler için günlük yemek. Kişi sayınıza ve
-              vardiyanıza göre planlama.
-            </p>
-          </Link>
-          <Link href="/mevlut-yemegi/" className="service">
-            <div className="service-photo memorial">
-              <img
-                src="/assets/mevlut-sunum.webp"
-                alt="Üç gözlü kapta tavuklu pilav, su böreği ve tulumba; örnek mevlüt yemeği sunumu"
-                loading="lazy"
-                width={1280}
-                height={853}
-                decoding="async"
-              />
-              <small>Örnek sunum</small>
-            </div>
-            <div className="service-title">
-              <span>02</span>
-              <h3>Mevlüt yemeği</h3>
-              <b>→</b>
-            </div>
-            <p>
-              Tavuklu veya kavurmalı pilav menüleriyle misafirlerinize özenli
-              bir ikram.
-            </p>
-          </Link>
-          <Link href="/organizasyon-catering/" className="service">
-            <div className="service-photo event">
-              <img
-                src="/assets/organizasyon-afis.webp"
-                alt="Düğün, nişan, fuar ve özel gün davet organizasyonu catering hizmeti"
-                loading="lazy"
-                width={1280}
-                height={853}
-                decoding="async"
-              />
-            </div>
-            <div className="service-title">
-              <span>03</span>
-              <h3>Özel gün &amp; davet</h3>
-              <b>→</b>
-            </div>
-            <p>
-              Düğün, nişan, söz, doğum günü, fuar ve kurumsal buluşmalarınıza
-              özel menüler.
-            </p>
-          </Link>
-        </div>
-      </section>
-    </>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }

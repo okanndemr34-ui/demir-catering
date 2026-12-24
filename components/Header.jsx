@@ -1,55 +1,67 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-export default function Header() {
+import { site } from "../lib/site";
+import { PhoneIcon } from "./Icons";
+
+const links = [
+  ["/personel-yemegi/", "Personel yemeği"],
+  ["/mevlut-yemegi/", "Mevlüt"],
+  ["/organizasyon-catering/", "Düğün ve davet"],
+  ["/#menuler", "Fiyatlar"],
+  ["/#iletisim", "İletişim"],
+];
+
+export default function Header({ ctaHref = "#teklif" }) {
   const [open, setOpen] = useState(false);
   return (
-    <>
-      <div className="topline">
-        <span>İstanbul Avrupa Yakası · Toplu yemek &amp; organizasyon</span>
-        <div className="top-phones">
-          <a href="tel:+905342736607">0534 273 66 07 →</a>
-        </div>
-      </div>
-      <header>
-        <Link className="brand" href="/" aria-label="Demir Catering ana sayfa">
-          <img
-            src="/assets/logo.webp"
-            alt="Demir Catering logosu"
-            width={160}
-            height={160}
-            decoding="async"
-          />
-          <span>
-            DEMİR <small>CATERING</small>
-          </span>
-        </Link>
-        <button
-          id="nav-toggle"
-          className="nav-toggle"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          aria-controls="nav"
-        >
-          Menü ☰
-        </button>
-        <nav
-          id="nav"
-          className={open ? "open" : ""}
-          onClick={() => setOpen(false)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
-          }}
-        >
-          <a href="/#hizmetler">Hizmetlerimiz</a>
-          <a href="/#menuler">Menüler &amp; Fiyatlar</a>
-          <a href="/#nasil">Nasıl çalışır?</a>
-          <a href="/#iletisim">İletişim</a>
-        </nav>
-        <a className="button small header-cta" href="#teklif">
-          Teklif alın <span>→</span>
-        </a>
-      </header>
-    </>
+    <header className="site-header">
+      <Link className="brand" href="/" aria-label="Demir Catering ana sayfa">
+        <img
+          src="/assets/logo.webp"
+          alt=""
+          width={192}
+          height={192}
+          decoding="async"
+        />
+        <span className="brand-name">
+          DEMİR <small>CATERING</small>
+        </span>
+      </Link>
+      <button
+        type="button"
+        id="nav-toggle"
+        className="nav-toggle"
+        aria-expanded={open}
+        aria-controls="nav"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Kapat" : "Menü"}
+      </button>
+      <nav
+        id="nav"
+        aria-label="Ana menü"
+        className={open ? "open" : ""}
+        onClick={(e) => {
+          if (e.target.closest("a")) setOpen(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+      >
+        {links.map(([href, label]) => (
+          <Link key={href} href={href}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <a className="header-phone" href={site.phone.href}>
+        <PhoneIcon />
+        {site.phone.label}
+      </a>
+      <a className="button header-cta" href={ctaHref}>
+        Teklif alın
+      </a>
+    </header>
   );
 }

@@ -4,6 +4,7 @@ import { useQuote } from "./QuoteProvider";
 import { calculateQuote } from "../lib/pricing";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
 import { trackEvent } from "../lib/analytics";
+import { ChatIcon } from "./Icons";
 export default function QuoteForm({ defaultRegion = "" }) {
   const { selected, setSelected, period, setPeriod } = useQuote();
   const [people, setPeople] = useState("50");
@@ -116,7 +117,7 @@ export default function QuoteForm({ defaultRegion = "" }) {
         </label>
       </div>
       <div className="estimate">
-        <span>TAHMİNİ MENÜ TUTARI</span>
+        <span>Tahmini menü tutarı</span>
         <output id="total" aria-live="polite">
           {quote.totalLabel}
         </output>
@@ -130,7 +131,7 @@ export default function QuoteForm({ defaultRegion = "" }) {
         varsa ek talepler ayrıca netleştirilir.
       </p>
       <button type="submit" className="button full">
-        WhatsApp'tan teklif isteyin <span>→</span>
+        <ChatIcon /> WhatsApp’tan teklif isteyin
       </button>
       <p className="privacy-note">
         WhatsApp açıldığında mesajı kontrol edip siz gönderirsiniz. Bu form

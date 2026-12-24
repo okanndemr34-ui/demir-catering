@@ -1,12 +1,13 @@
 import Header from "../components/Header";
 import Hero from "../components/Hero";
-import Regions from "../components/Regions";
+import About from "../components/About";
 import Services from "../components/Services";
 import MenuHeading from "../components/MenuHeading";
 import MenuTabs from "../components/MenuTabs";
 import PersonnelPanel from "../components/PersonnelPanel";
 import MemorialPanel from "../components/MemorialPanel";
 import SpecialPanel from "../components/SpecialPanel";
+import WeeklyMenu from "../components/WeeklyMenu";
 import Process from "../components/Process";
 import QuoteIntro from "../components/QuoteIntro";
 import QuoteForm from "../components/QuoteForm";
@@ -32,7 +33,6 @@ export default function Home() {
       <QuoteProvider>
         <main id="icerik">
           <Hero />
-          <Regions />
           <Services />
           <MenuTabs
             heading={<MenuHeading />}
@@ -42,11 +42,15 @@ export default function Home() {
               <SpecialPanel key="custom" />,
             ]}
           />
+          <WeeklyMenu />
           <Process />
-          <section id="teklif" className="section quote">
-            <QuoteIntro />
-            <QuoteForm />
+          <section id="teklif" className="quote">
+            <div className="wrap section">
+              <QuoteIntro />
+              <QuoteForm />
+            </div>
           </section>
+          <About />
           <Faq />
           <Gallery />
         </main>
