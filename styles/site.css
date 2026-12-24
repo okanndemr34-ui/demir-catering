@@ -871,7 +871,8 @@ button {
   line-height: 1.35;
 }
 .paper-band .more {
-  margin-top: 28px;
+  min-height: 44px;
+  margin-top: 20px;
   color: var(--red);
 }
 .paper-band .more:hover {
@@ -1000,6 +1001,27 @@ textarea {
   margin-top: 6px;
   color: #ff9599;
 }
+.cost-plan {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.cost-plan div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.cost-plan dt {
+  font-size: 15px;
+  color: var(--muted);
+}
+.cost-plan dd {
+  font: 700 23px/1.2 var(--label);
+  white-space: nowrap;
+}
 .saving-note:empty {
   display: none;
 }
@@ -1076,6 +1098,8 @@ textarea {
   font: 700 23px/1.25 var(--label);
 }
 .regions a {
+  display: inline-block;
+  padding-block: 6px;
   text-decoration-color: var(--red);
   text-underline-offset: 5px;
 }
@@ -1253,7 +1277,9 @@ dialog button {
   justify-items: start;
 }
 .site-footer a {
-  padding-block: 5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   text-decoration: none;
 }
 .site-footer .footer-phone {

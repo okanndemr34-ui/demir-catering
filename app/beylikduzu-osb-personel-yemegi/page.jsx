@@ -7,5 +7,5 @@ const service = areaPages.beylikduzu;
 export const metadata = buildServiceMetadata(service);
 
 export default function BeylikduzuPersonnelPage() {
-  return <ServicePage service={service} panel={<PersonnelPanel />} />;
+  return <ServicePage service={service} panel={<PersonnelPanel compact />} />;
 }

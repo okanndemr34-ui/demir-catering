@@ -7,5 +7,5 @@ const service = areaPages.hadimkoy;
 export const metadata = buildServiceMetadata(service);
 
 export default function HadimkoyPersonnelPage() {
-  return <ServicePage service={service} panel={<PersonnelPanel />} />;
+  return <ServicePage service={service} panel={<PersonnelPanel compact />} />;
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useQuote } from "./QuoteProvider";
-import { calculateQuote } from "../lib/pricing";
+import { calculateQuote, costPlan } from "../lib/pricing";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
 import { buildQuoteEmail } from "../lib/email";
 import { trackEvent } from "../lib/analytics";
@@ -9,7 +9,8 @@ import { ChatIcon, MailIcon } from "./Icons";
 import MailHelp from "./MailHelp";
 export default function QuoteForm({ defaultRegion = "" }) {
   const { selected, setSelected, period, setPeriod } = useQuote();
-  const [people, setPeople] = useState("50");
+  const [people, setPeople] = useState("20");
+  const [days, setDays] = useState("5");
   const [today, setToday] = useState("");
   const [mail, setMail] = useState(null);
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function QuoteForm({ defaultRegion = "" }) {
     );
   }, []);
   const quote = calculateQuote(selected, Number(people), period);
+  const plan = costPlan(selected, Number(people), period, Number(days));
   function submit(e) {
     e.preventDefault();
     if (!e.currentTarget.reportValidity()) return;
@@ -108,7 +110,20 @@ export default function QuoteForm({ defaultRegion = "" }) {
           Tarih
           <input id="date" name="date" min={today} type="date" required />
         </label>
-        <label className="full">
+        <label hidden={!quote.staff}>
+          Haftada kaç gün?
+          <select
+            id="days"
+            name="days"
+            value={days}
+            disabled={!quote.staff}
+            onChange={(e) => setDays(e.target.value)}
+          >
+            <option value="5">5 gün</option>
+            <option value="6">6 gün</option>
+          </select>
+        </label>
+        <label className={quote.staff ? "" : "full"}>
           Hizmet bölgesi
           <select name="region" required defaultValue={defaultRegion}>
             <option value="">Bölgenizi seçin</option>
@@ -139,6 +154,20 @@ export default function QuoteForm({ defaultRegion = "" }) {
         <p id="saving-note" className="saving-note" aria-live="polite">
           {quote.savingsLabel}
         </p>
+        {plan && (
+          <dl className="cost-plan">
+            <div>
+              <dt>
+                {period === "intro" ? "İlk hafta" : "Haftalık"}, {days} gün
+              </dt>
+              <dd>{plan.week}</dd>
+            </div>
+            <div>
+              <dt>Aylık, {plan.monthDays} iş günü, normal tarife</dt>
+              <dd>{plan.month}</dd>
+            </div>
+          </dl>
+        )}
       </div>
       <p className="form-note">
         Bu hesaplama kesin teklif veya rezervasyon değildir. Teslimat, servis ve

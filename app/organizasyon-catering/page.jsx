@@ -6,5 +6,7 @@ const service = services["organizasyon-catering"];
 export const metadata = buildServiceMetadata(service);
 
 export default function OrganizationServicePage() {
-  return <ServicePage service={service} panel={<SpecialPanel photos={false} />} />;
+  return (
+    <ServicePage service={service} panel={<SpecialPanel photos={false} />} />
+  );
 }

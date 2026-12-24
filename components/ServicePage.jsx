@@ -63,9 +63,7 @@ export default function ServicePage({ service, panel }) {
                   <span aria-hidden="true">/</span>
                   {service.parent && (
                     <>
-                      <a href={service.parent.path}>
-                        {service.parent.label}
-                      </a>
+                      <a href={service.parent.path}>{service.parent.label}</a>
                       <span aria-hidden="true">/</span>
                     </>
                   )}

@@ -46,6 +46,9 @@ export default function Footer() {
             <a href={site.instagram.href} target="_blank" rel="noopener">
               Instagram: {site.instagram.label}
             </a>
+            <a href={site.review} target="_blank" rel="noopener">
+              Müşterimizseniz Google’da yorum yazın
+            </a>
           </div>
         </div>
         <div className="footer-bottom">

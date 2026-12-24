@@ -7,5 +7,5 @@ const service = areaPages.buyukcekmece;
 export const metadata = buildServiceMetadata(service);
 
 export default function BuyukcekmecePersonnelPage() {
-  return <ServicePage service={service} panel={<PersonnelPanel />} />;
+  return <ServicePage service={service} panel={<PersonnelPanel compact />} />;
 }

@@ -4,7 +4,7 @@ import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 const copy = {
   personel: {
     title: "Fiyatınızı şimdi görün.",
-    note: "İş yeri için istiyorsanız vardiya saatini ve haftada kaç gün yemek alacağınızı notlara ekleyin.",
+    note: "İş yeri için istiyorsanız vardiya veya mola saatinizi notlara ekleyin.",
   },
   mevlut: {
     title: "Fiyatınızı şimdi görün.",

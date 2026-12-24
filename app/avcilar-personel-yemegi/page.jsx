@@ -7,5 +7,5 @@ const service = areaPages.avcilar;
 export const metadata = buildServiceMetadata(service);
 
 export default function AvcilarPersonnelPage() {
-  return <ServicePage service={service} panel={<PersonnelPanel />} />;
+  return <ServicePage service={service} panel={<PersonnelPanel compact />} />;
 }

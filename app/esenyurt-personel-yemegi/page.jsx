@@ -7,5 +7,5 @@ const service = areaPages.esenyurt;
 export const metadata = buildServiceMetadata(service);
 
 export default function EsenyurtPersonnelPage() {
-  return <ServicePage service={service} panel={<PersonnelPanel />} />;
+  return <ServicePage service={service} panel={<PersonnelPanel compact />} />;
 }
