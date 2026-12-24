@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { site } from "../lib/site";
 
 /** Firmayı tanıtan bölüm. Aynı adı taşıyan işletmelerden ayırt edilmesini sağlar. */
@@ -28,13 +27,13 @@ export default function About() {
         <h3>Hizmet verdiğimiz bölgeler</h3>
         <ul className="regions">
           <li>
-            <Link href="/personel-yemegi/">Beylikdüzü</Link>
+            <a href="/personel-yemegi/">Beylikdüzü</a>
           </li>
           <li>
-            <Link href="/esenyurt-personel-yemegi/">Esenyurt</Link>
+            <a href="/esenyurt-personel-yemegi/">Esenyurt</a>
           </li>
           <li>
-            <Link href="/hadimkoy-personel-yemegi/">Hadımköy</Link>
+            <a href="/hadimkoy-personel-yemegi/">Hadımköy</a>
           </li>
           <li>Büyükçekmece</li>
           <li>Avcılar</li>

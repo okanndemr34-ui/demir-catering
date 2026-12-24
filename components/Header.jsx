@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import { site } from "../lib/site";
 import { PhoneIcon } from "./Icons";
 
@@ -21,7 +20,7 @@ export default function Header({ ctaHref = "#teklif" }) {
         if (e.key === "Escape") setOpen(false);
       }}
     >
-      <Link className="brand" href="/" aria-label="Demir Catering ana sayfa">
+      <a className="brand" href="/" aria-label="Demir Catering ana sayfa">
         <img
           src="/assets/logo.webp"
           alt=""
@@ -32,7 +31,7 @@ export default function Header({ ctaHref = "#teklif" }) {
         <span className="brand-name">
           DEMİR <small>CATERING</small>
         </span>
-      </Link>
+      </a>
       <button
         type="button"
         id="nav-toggle"
@@ -52,9 +51,9 @@ export default function Header({ ctaHref = "#teklif" }) {
         }}
       >
         {links.map(([href, label]) => (
-          <Link key={href} href={href}>
+          <a key={href} href={href}>
             {label}
-          </Link>
+          </a>
         ))}
       </nav>
       <a className="header-phone" href={site.phone.href}>

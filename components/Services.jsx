@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Picture from "./Picture";
 import { ArrowIcon } from "./Icons";
 import { images } from "../lib/images";
@@ -52,7 +51,7 @@ export default function Services() {
             </div>
             <div className="service-text">
               <h3>
-                <Link href={item.href}>{item.title}</Link>
+                <a href={item.href}>{item.title}</a>
               </h3>
               <p>{item.text}</p>
               <span className="more" aria-hidden="true">

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
@@ -15,7 +14,7 @@ export default function CookiePage() {
       <Header ctaHref="/#teklif" />
       <main id="icerik" className="section wrap legal">
         <nav className="breadcrumb" aria-label="Sayfa yolu">
-          <Link href="/">Ana sayfa</Link>
+          <a href="/">Ana sayfa</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Çerez ve gizlilik</span>
         </nav>

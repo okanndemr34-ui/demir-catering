@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { serviceList } from "../lib/services";
 import { areaPageList } from "../lib/area-pages";
 import { site } from "../lib/site";
@@ -25,14 +24,14 @@ export default function Footer() {
           <nav aria-label="Hizmet sayfaları">
             <h2>Hizmetler</h2>
             {serviceList.map((s) => (
-              <Link key={s.slug} href={s.path}>
+              <a key={s.slug} href={s.path}>
                 {s.label}
-              </Link>
+              </a>
             ))}
             {areaPageList.map((s) => (
-              <Link key={s.slug} href={s.path}>
+              <a key={s.slug} href={s.path}>
                 {s.label}
-              </Link>
+              </a>
             ))}
           </nav>
           <div className="footer-contact">
@@ -52,7 +51,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} Demir Catering</span>
           {site.analyticsId && (
             <span className="cookie-links">
-              <Link href="/cerez-ve-gizlilik/">Çerez ve gizlilik</Link>
+              <a href="/cerez-ve-gizlilik/">Çerez ve gizlilik</a>
               <button type="button" data-cookie-settings>
                 Çerez tercihleri
               </button>

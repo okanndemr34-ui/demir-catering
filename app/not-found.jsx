@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -11,9 +10,9 @@ export default function NotFound() {
       <main id="icerik" className="section wrap legal">
         <h1>Bu sayfa yok</h1>
         <p>Adres değişmiş olabilir. Aradığınız bilgi ana sayfada.</p>
-        <Link className="button" href="/">
+        <a className="button" href="/">
           Ana sayfaya dön
-        </Link>
+        </a>
       </main>
       <Footer />
     </>

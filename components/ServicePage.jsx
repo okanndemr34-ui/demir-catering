@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "./Header";
 import AreaSection from "./AreaSection";
 import EventPhotos from "./EventPhotos";
@@ -60,13 +59,13 @@ export default function ServicePage({ service, panel }) {
             <div className="wrap hero-body">
               <div className="hero-copy">
                 <nav className="breadcrumb" aria-label="Sayfa yolu">
-                  <Link href="/">Ana sayfa</Link>
+                  <a href="/">Ana sayfa</a>
                   <span aria-hidden="true">/</span>
                   {service.parent && (
                     <>
-                      <Link href={service.parent.path}>
+                      <a href={service.parent.path}>
                         {service.parent.label}
-                      </Link>
+                      </a>
                       <span aria-hidden="true">/</span>
                     </>
                   )}
@@ -122,10 +121,10 @@ export default function ServicePage({ service, panel }) {
             </div>
             <div className="other-services">
               {otherServices.map((item) => (
-                <Link key={item.slug} href={item.path}>
+                <a key={item.slug} href={item.path}>
                   <h3>{item.label}</h3>
                   <p>{item.summary}</p>
-                </Link>
+                </a>
               ))}
             </div>
           </section>

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   choose,
   readChoice,
@@ -38,7 +37,7 @@ export default function CookieConsent() {
       <p>
         Sitemizi kaç kişinin gezdiğini ve hangi butonların kullanıldığını görmek
         için Google Analytics çerezleri kullanmak istiyoruz. Reddederseniz site
-        aynı şekilde çalışır. <Link href="/cerez-ve-gizlilik/">Ayrıntılar</Link>
+        aynı şekilde çalışır. <a href="/cerez-ve-gizlilik/">Ayrıntılar</a>
       </p>
       <div>
         <button type="button" onClick={() => decide("ret")}>

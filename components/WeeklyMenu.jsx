@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { weeklyMenu } from "../lib/weekly-menu";
 import { ArrowIcon } from "./Icons";
 
@@ -48,9 +47,9 @@ export default function WeeklyMenu({ full = false }) {
           ))}
         </ol>
         {!full && (
-          <Link className="more" href="/personel-yemegi/#ornek-menu">
+          <a className="more" href="/personel-yemegi/#ornek-menu">
             Bütün haftayı görün <ArrowIcon />
-          </Link>
+          </a>
         )}
       </div>
     </section>
