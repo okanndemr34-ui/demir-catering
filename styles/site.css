@@ -384,6 +384,7 @@ button {
   display: grid;
   grid-template-columns: auto auto;
   align-items: end;
+  justify-content: start;
   column-gap: 8px;
   min-width: 190px;
   padding: 14px 20px 12px;
@@ -1318,7 +1319,14 @@ dialog button {
     font-size: 16px;
   }
   .hero > .photo-note {
-    display: none;
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 2;
+    z-index: 1;
+    align-self: flex-end;
+    height: 26px;
+    margin: -70px 16px 44px;
   }
   .service-hero.event .hero-body {
     display: contents;
