@@ -46,7 +46,7 @@ export default function Services() {
             <div className="service-photo">
               <Picture
                 image={item.image}
-                sizes="(max-width: 760px) 92vw, (max-width: 1240px) 45vw, 600px"
+                sizes="(max-width: 900px) 92vw, 380px"
               />
               <small>{item.note}</small>
             </div>
