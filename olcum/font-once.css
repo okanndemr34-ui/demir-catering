@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Anton;
+  src: url("../assets/fonts/anton-latin-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Anton;
+  src: url("../assets/fonts/anton-tr-400.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  src: url("../assets/fonts/barlow-condensed-latin-700.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  src: url("../assets/fonts/barlow-condensed-tr-700.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 400;
+  src: url("../assets/fonts/barlow-latin-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 400;
+  src: url("../assets/fonts/barlow-tr-400.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  src: url("../assets/fonts/barlow-latin-600.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  src: url("../assets/fonts/barlow-tr-600.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
