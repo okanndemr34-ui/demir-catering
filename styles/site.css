@@ -1204,6 +1204,7 @@ dialog button {
 }
 .area-details td,
 .area-details thead th:not(:first-child) {
+  padding-left: 14px;
   text-align: right;
   white-space: nowrap;
 }

@@ -29,7 +29,7 @@ export default function AreaSection({ local }) {
               {local.examples.map((row) => (
                 <tr key={row.label}>
                   <th scope="row">
-                    {row.label}, {row.count} kişi
+                    {row.label}, {`${row.count}\u00a0kişi`}
                   </th>
                   <td>{row.intro}</td>
                   <td>{row.regular}</td>
