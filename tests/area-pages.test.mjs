@@ -69,8 +69,8 @@ test("Area page examples follow the catalog tariff", () => {
     ),
     [
       [
-        [50, "8.950 TL", "10.950 TL"],
-        [51, "9.129 TL", "10.659 TL"],
+        [28, "5.012 TL", "6.132 TL"],
+        [45, "8.055 TL", "9.855 TL"],
         [90, "16.110 TL", "18.810 TL"],
       ],
       [
@@ -80,8 +80,8 @@ test("Area page examples follow the catalog tariff", () => {
       ],
       [
         [8, "1.432 TL", "1.832 TL"],
-        [20, "3.580 TL", "4.580 TL"],
-        [21, "3.759 TL", "4.599 TL"],
+        [14, "2.506 TL", "3.206 TL"],
+        [30, "5.370 TL", "6.570 TL"],
       ],
     ],
   );
