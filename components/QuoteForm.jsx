@@ -3,12 +3,15 @@ import { useState, useEffect } from "react";
 import { useQuote } from "./QuoteProvider";
 import { calculateQuote } from "../lib/pricing";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
+import { buildQuoteEmail } from "../lib/email";
 import { trackEvent } from "../lib/analytics";
-import { ChatIcon } from "./Icons";
+import { ChatIcon, MailIcon } from "./Icons";
+import MailHelp from "./MailHelp";
 export default function QuoteForm({ defaultRegion = "" }) {
   const { selected, setSelected, period, setPeriod } = useQuote();
   const [people, setPeople] = useState("50");
   const [today, setToday] = useState("");
+  const [mail, setMail] = useState(null);
   useEffect(() => {
     setToday(
       new Intl.DateTimeFormat("en-CA", {
@@ -24,16 +27,27 @@ export default function QuoteForm({ defaultRegion = "" }) {
     e.preventDefault();
     if (!e.currentTarget.reportValidity()) return;
     const fields = Object.fromEntries(new FormData(e.currentTarget));
-    window.open(
-      buildWhatsAppUrl(fields, quote),
-      "_blank",
-      "noopener,noreferrer",
-    );
-    // Yalnızca seçilen menünün kodu sayılır; formdaki kişisel bilgiler gönderilmez.
-    trackEvent("teklif_formu", { menu: selected });
+    const byMail = e.nativeEvent.submitter?.value === "eposta";
+    if (byMail) {
+      const message = buildQuoteEmail(fields, quote);
+      setMail(message);
+      window.location.href = message.href;
+    } else {
+      setMail(null);
+      window.open(
+        buildWhatsAppUrl(fields, quote),
+        "_blank",
+        "noopener,noreferrer",
+      );
+    }
+    // Yalnızca seçilen menünün kodu ve gönderme yolu sayılır; formdaki kişisel bilgiler gönderilmez.
+    trackEvent("teklif_formu", {
+      menu: selected,
+      yol: byMail ? "eposta" : "whatsapp",
+    });
   }
   return (
-    <form id="quote-form" onSubmit={submit}>
+    <form id="quote-form" onSubmit={submit} onChange={() => setMail(null)}>
       <div className="form-grid">
         <label>
           Adınız / Firma adı
@@ -130,12 +144,18 @@ export default function QuoteForm({ defaultRegion = "" }) {
         Bu hesaplama kesin teklif veya rezervasyon değildir. Teslimat, servis ve
         varsa ek talepler ayrıca netleştirilir.
       </p>
-      <button type="submit" className="button full">
-        <ChatIcon /> WhatsApp’tan teklif isteyin
-      </button>
+      <div className="send-options">
+        <button type="submit" value="whatsapp" className="button full">
+          <ChatIcon /> WhatsApp’tan teklif isteyin
+        </button>
+        <button type="submit" value="eposta" className="button outline full">
+          <MailIcon /> E-postayla teklif isteyin
+        </button>
+      </div>
+      {mail && <MailHelp mail={mail} />}
       <p className="privacy-note">
-        WhatsApp açıldığında mesajı kontrol edip siz gönderirsiniz. Bu form
-        bilgilerinizi sitede kaydetmez.
+        WhatsApp veya e-postanız hazır metinle açılır, kontrol edip siz
+        gönderirsiniz. Bu form bilgilerinizi sitede kaydetmez.
       </p>
     </form>
   );

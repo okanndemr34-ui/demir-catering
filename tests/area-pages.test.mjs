@@ -15,7 +15,7 @@ const textOf = (page) =>
   ]);
 
 test("Area pages use served regions, own paths and search-length metadata", () => {
-  assert.equal(new Set(areaPageList.map((p) => p.path)).size, 2);
+  assert.equal(new Set(areaPageList.map((p) => p.path)).size, 5);
   for (const page of areaPageList) {
     assert.ok(areas.includes(page.area));
     assert.equal(page.path, `/${page.slug}/`);
@@ -34,12 +34,19 @@ test("Area page copy is not the same text with the name swapped", () => {
           .match(/\p{L}{4,}/gu),
       ),
   );
-  const shared = [...words[0]].filter((w) => words[1].has(w)).length;
-  assert.ok(shared / Math.min(words[0].size, words[1].size) < 0.5);
+  for (let i = 0; i < words.length; i++)
+    for (let j = i + 1; j < words.length; j++) {
+      const shared = [...words[i]].filter((w) => words[j].has(w)).length;
+      const ratio = shared / Math.min(words[i].size, words[j].size);
+      assert.ok(
+        ratio < 0.5,
+        `${areaPageList[i].slug} / ${areaPageList[j].slug}: ${ratio}`,
+      );
+    }
 });
 
 test("Area page examples follow the catalog tariff", () => {
-  const [esenyurt, hadimkoy] = areaPageList;
+  const [esenyurt, hadimkoy, beylikduzu, buyukcekmece, avcilar] = areaPageList;
   assert.deepEqual(
     esenyurt.local.examples.map((r) => [r.intro, r.regular]),
     [
@@ -54,6 +61,28 @@ test("Area page examples follow the catalog tariff", () => {
       ["8.360 TL", "10.760 TL"],
       ["15.675 TL", "19.425 TL"],
       ["20.900 TL", "25.900 TL"],
+    ],
+  );
+  assert.deepEqual(
+    [beylikduzu, buyukcekmece, avcilar].map((page) =>
+      page.local.examples.map((r) => [r.count, r.intro, r.regular]),
+    ),
+    [
+      [
+        [50, "8.950 TL", "10.950 TL"],
+        [51, "9.129 TL", "10.659 TL"],
+        [90, "16.110 TL", "18.810 TL"],
+      ],
+      [
+        [12, "2.148 TL", "2.748 TL"],
+        [25, "4.475 TL", "5.475 TL"],
+        [80, "14.320 TL", "16.720 TL"],
+      ],
+      [
+        [8, "1.432 TL", "1.832 TL"],
+        [20, "3.580 TL", "4.580 TL"],
+        [21, "3.759 TL", "4.599 TL"],
+      ],
     ],
   );
 });

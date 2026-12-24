@@ -50,6 +50,83 @@
   unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
 }
 
+/* Yedek yazı tipleri: asıl yazı tipi inene kadar metin aynı genişlikte durur, sayfa kaymaz.
+   Oranlar harf genişliklerinden hesaplandı; Arial iOS ve bilgisayar, Roboto Android içindir. */
+@font-face {
+  font-family: "Anton Arial";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 70.35%;
+  ascent-override: 167.2%;
+  descent-override: 46.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anton Roboto";
+  font-weight: 400;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 76.31%;
+  ascent-override: 154.15%;
+  descent-override: 43.13%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Condensed Arial";
+  font-weight: 700;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 75.82%;
+  ascent-override: 131.9%;
+  descent-override: 26.38%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Condensed Roboto";
+  font-weight: 700;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 79.6%;
+  ascent-override: 125.62%;
+  descent-override: 25.12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Arial";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 95.36%;
+  ascent-override: 104.87%;
+  descent-override: 20.97%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Roboto";
+  font-weight: 400;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 96.31%;
+  ascent-override: 103.83%;
+  descent-override: 20.77%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Arial";
+  font-weight: 600;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 90.73%;
+  ascent-override: 110.22%;
+  descent-override: 22.04%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Roboto";
+  font-weight: 600;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 96.16%;
+  ascent-override: 103.99%;
+  descent-override: 20.8%;
+  line-gap-override: 0%;
+}
+
 :root {
   --black: #0d0d0e;
   --panel: #19191b;
@@ -64,8 +141,12 @@
   --ink-soft: #55504c;
   --radius: 14px;
   --gutter: clamp(18px, 4.5vw, 48px);
-  --display: Anton, "Arial Narrow", Impact, sans-serif;
-  --label: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --display:
+    Anton, "Anton Arial", "Anton Roboto", "Arial Narrow", Impact, sans-serif;
+  --label:
+    "Barlow Condensed", "Barlow Condensed Arial", "Barlow Condensed Roboto",
+    "Arial Narrow", Arial, sans-serif;
+  --text: Barlow, "Barlow Arial", "Barlow Roboto", Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -80,7 +161,7 @@ body {
   margin: 0;
   background: var(--black);
   color: var(--white);
-  font: 400 17px/1.6 Barlow, Arial, Helvetica, sans-serif;
+  font: 400 17px/1.6 var(--text);
 }
 h1,
 h2,
@@ -846,6 +927,10 @@ button {
   font: 700 25px/1 var(--label);
   text-decoration: none;
 }
+.contact-lines .mail-line {
+  font-size: clamp(19px, 5.4vw, 25px);
+  overflow-wrap: anywhere;
+}
 .contact-lines a:hover {
   color: var(--red);
 }
@@ -925,6 +1010,46 @@ textarea {
 }
 .privacy-note {
   margin-bottom: 0;
+}
+
+.send-options {
+  display: grid;
+  gap: 10px;
+}
+.button.outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.button.outline:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.mail-help {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--paper-line);
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+  background: #fff;
+}
+.mail-help p {
+  color: var(--ink);
+}
+.mail-help a {
+  overflow-wrap: anywhere;
+}
+.mail-help > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mail-help .button {
+  min-height: 46px;
+  padding: 8px 16px;
+  font-size: 19px;
 }
 
 /* Hakkında */

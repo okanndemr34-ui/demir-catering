@@ -36,16 +36,18 @@ test("After consent, quote and contact taps are counted without numbers", () => 
   trackEvent("teklif_formu", { menu: "standart" });
   click("tel:+905342736607");
   click("https://wa.me/905342736607");
+  click("mailto:teklif@example.com");
   click("/personel-yemegi/");
   assert.deepEqual(events(), [
     ["event", "teklif_formu", { menu: "standart" }],
     ["event", "telefon_tiklama", {}],
     ["event", "whatsapp_tiklama", {}],
+    ["event", "eposta_tiklama", {}],
   ]);
 });
 test("Withdrawing consent stops counting", () => {
   stopAnalytics("G-TEST");
   click("tel:+905342736607");
-  assert.equal(events().length, 3);
+  assert.equal(events().length, 4);
   assert.equal(window["ga-disable-G-TEST"], true);
 });

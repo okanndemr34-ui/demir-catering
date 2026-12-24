@@ -1,7 +1,7 @@
 const steps = [
   [
     "Bize yazın",
-    "Hizmet türünü, tarihi, yeri ve kişi sayısını WhatsApp’tan gönderin ya da arayın.",
+    "Hizmet türünü, tarihi, yeri ve kişi sayısını WhatsApp’tan veya e-postayla gönderin ya da arayın.",
   ],
   [
     "Teklifinizi alın",

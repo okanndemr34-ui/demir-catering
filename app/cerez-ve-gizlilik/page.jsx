@@ -1,5 +1,6 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import { site } from "../../lib/site";
 
 export const metadata = {
   title: "Çerez ve Gizlilik | Demir Catering",
@@ -37,14 +38,24 @@ export default function CookiePage() {
           <li>Hangi sayfaların görüntülendiği ve siteye nereden gelindiği</li>
           <li>Cihaz ve tarayıcı türü ile yaklaşık konum (şehir düzeyinde)</li>
           <li>
-            Teklif formunun kullanılması ve formda seçilen menü, telefon ve
-            WhatsApp bağlantılarına dokunulması
+            Teklif formunun kullanılması, formda seçilen menü ve gönderme yolu
+            (WhatsApp veya e-posta); telefon, WhatsApp ve e-posta bağlantılarına
+            dokunulması
           </li>
         </ul>
         <p>
           Forma yazdığınız ad, tarih, bölge, kişi sayısı ve notlar Google
           Analytics’e gönderilmez. Form bu bilgileri sitede de kaydetmez;
-          yalnızca sizin göndereceğiniz WhatsApp mesajını hazırlar.
+          yalnızca sizin göndereceğiniz WhatsApp mesajını veya e-postayı
+          hazırlar.
+        </p>
+
+        <h2>Bize yazdığınızda</h2>
+        <p>
+          WhatsApp mesajını veya e-postayı gönderirseniz yazdıklarınız, adınız
+          ve numaranız ya da e-posta adresiniz bize ulaşır. Bu bilgileri
+          teklifinizi hazırlamak ve size dönmek için kullanırız. E-posta kutumuz
+          Google Workspace üzerindedir.
         </p>
 
         <h2>Kullanılan çerezler</h2>
@@ -81,8 +92,9 @@ export default function CookiePage() {
           6698 sayılı Kanun’un 11. maddesi uyarınca verilerinizin işlenip
           işlenmediğini öğrenebilir, düzeltilmesini veya silinmesini
           isteyebilirsiniz. Bunun için bizi{" "}
-          <a href="tel:+905342736607">0534 273 66 07</a> numarasından
-          arayabilirsiniz.
+          <a href="tel:+905342736607">0534 273 66 07</a> numarasından arayabilir
+          veya <a href={`mailto:${site.email}`}>{site.email}</a> adresine
+          yazabilirsiniz.
         </p>
       </main>
       <Footer />

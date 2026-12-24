@@ -22,6 +22,8 @@ npm run build
 - `lib/catalog.js`: menü fiyatları ve iletişim bilgileri.
 - `lib/pricing.js`: kişi aralıkları, tanışma/normal tarife ve tasarruf hesabı.
 - `lib/whatsapp.js`: mesaj oluşturma ve güvenli hedef numarası seçimi.
+- `lib/email.js`: aynı bilgilerle e-posta metni; adres `lib/site.js` içindeki `email` alanıdır.
+- `lib/area-pages.js`: bölge sayfalarının metinleri.
 - `lib/seo.js`: doğrulanmış işletme bilgileriyle Organization, Service ve FAQ yapılandırılmış verileri.
 - `lib/images.js`: görsellerin dosya adı, gerçek boyutu ve ekrana göre kopyaları.
 - `lib/weekly-menu.js`: sitede gösterilen örnek haftalık menü.
@@ -33,7 +35,7 @@ npm run build
 
 Alan adı değişirse `lib/site.js` içindeki `url` alanını güncelleyin; canonical, sitemap ve sosyal paylaşım adresleri buradan türetilir. SEO meta verileri ve tüm menüler ilk HTML yanıtında yer alır. Schema FAQ verileri arama sonuçlarında zengin görünüm garantisi vermez. Dizine eklenme ve sıralama arama motoruna bağlıdır.
 
-Fiyatlar `lib/catalog.js` içindedir; fiyat kartları ve hesaplayıcı bu tek kaynaktan beslenir. SSS metinleri ve SSS şeması `lib/faq.js` kaynağını paylaşır. Form veri saklamaz; WhatsApp mesajını hazırlar, son gönderimi ziyaretçi yapar.
+Fiyatlar `lib/catalog.js` içindedir; fiyat kartları ve hesaplayıcı bu tek kaynaktan beslenir. SSS metinleri ve SSS şeması `lib/faq.js` kaynağını paylaşır. Form veri saklamaz; WhatsApp mesajını veya e-postayı hazırlar, son gönderimi ziyaretçi yapar.
 
 ## Tasarım
 

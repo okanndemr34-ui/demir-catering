@@ -46,7 +46,13 @@ export const viewport = {
   themeColor: "#0d0d0e",
   viewportFit: "cover",
 };
-const fonts = ["anton-latin-400", "barlow-latin-400"];
+// Açılış ekranında görünen yazı tipleri; geç gelirse metin yer değiştirir.
+const fonts = [
+  "anton-latin-400",
+  "anton-tr-400",
+  "barlow-latin-400",
+  "barlow-condensed-latin-700",
+];
 
 export default function RootLayout({ children }) {
   for (const font of fonts)

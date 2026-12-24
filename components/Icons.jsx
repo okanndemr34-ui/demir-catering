@@ -24,6 +24,13 @@ export const ChatIcon = () => (
   </svg>
 );
 
+export const MailIcon = () => (
+  <svg {...base}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3.5 7l8.5 6 8.5-6" />
+  </svg>
+);
+
 export const ArrowIcon = () => (
   <svg {...base}>
     <path d="M5 12h14M13 6l6 6-6 6" />

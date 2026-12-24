@@ -27,7 +27,8 @@ export default function About() {
         <h3>Hizmet verdiğimiz bölgeler</h3>
         <ul className="regions">
           <li>
-            <a href="/personel-yemegi/">Beylikdüzü</a>
+            <a href="/personel-yemegi/">Beylikdüzü</a> ve{" "}
+            <a href="/beylikduzu-osb-personel-yemegi/">Beylikdüzü OSB</a>
           </li>
           <li>
             <a href="/esenyurt-personel-yemegi/">Esenyurt</a>
@@ -35,8 +36,12 @@ export default function About() {
           <li>
             <a href="/hadimkoy-personel-yemegi/">Hadımköy</a>
           </li>
-          <li>Büyükçekmece</li>
-          <li>Avcılar</li>
+          <li>
+            <a href="/buyukcekmece-personel-yemegi/">Büyükçekmece</a>
+          </li>
+          <li>
+            <a href="/avcilar-personel-yemegi/">Avcılar</a>
+          </li>
         </ul>
         <p>Başka bir yerdeyseniz tarih ve kişi sayınızla sorun.</p>
       </div>

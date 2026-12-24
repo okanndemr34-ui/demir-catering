@@ -42,6 +42,7 @@ export default function Footer() {
             <a href={site.whatsapp} target="_blank" rel="noopener">
               WhatsApp’tan yazın
             </a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.instagram.href} target="_blank" rel="noopener">
               Instagram: {site.instagram.label}
             </a>

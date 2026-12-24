@@ -1,5 +1,5 @@
 import { site } from "../lib/site";
-import { ChatIcon, PhoneIcon } from "./Icons";
+import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 
 const copy = {
   personel: {
@@ -12,7 +12,7 @@ const copy = {
   },
   fuar: {
     title: "Davetinizi anlatın.",
-    text: "Formu doldurun. Butona basınca WhatsApp hazır mesajla açılır, göndermek size kalır.",
+    text: "Formu doldurun, WhatsApp’ı veya e-postayı seçin. Mesajınız hazır açılır, göndermek size kalır.",
     note: "Aklınızdaki yemekleri ve servis isteyip istemediğinizi notlara yazın. Teklifinizi buna göre hazırlarız.",
   },
 };
@@ -24,7 +24,7 @@ export default function QuoteIntro({ kind = "personel" }) {
       <h2>{title}</h2>
       <p>
         {text ??
-          "Formu doldurun, tahmini tutar altta çıksın. Butona basınca WhatsApp hazır mesajla açılır, göndermek size kalır."}
+          "Formu doldurun, tahmini tutar altta çıksın. WhatsApp’ı veya e-postayı seçin; mesajınız hazır açılır, göndermek size kalır."}
       </p>
       <p>{note}</p>
       <div className="contact-lines">
@@ -33,6 +33,9 @@ export default function QuoteIntro({ kind = "personel" }) {
         </a>
         <a href={site.whatsapp} target="_blank" rel="noopener">
           <ChatIcon /> WhatsApp’tan yazın
+        </a>
+        <a href={`mailto:${site.email}`} className="mail-line">
+          <MailIcon /> {site.email}
         </a>
       </div>
     </div>
