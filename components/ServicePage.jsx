@@ -97,6 +97,8 @@ export default function ServicePage({ service, panel }) {
 
           {service.local && <AreaSection local={service.local} />}
 
+          {service.slug === "personel-yemegi" && <WeeklyMenu full />}
+
           <section id="paketler" className="section wrap">
             <div className="section-head">
               <h2>{service.packagesTitle}</h2>
@@ -105,11 +107,9 @@ export default function ServicePage({ service, panel }) {
             <PackageSelectArea>{panel}</PackageSelectArea>
           </section>
 
-          {service.slug === "personel-yemegi" && <WeeklyMenu full />}
-
           <section id="teklif" className="quote">
             <div className="wrap section">
-              <QuoteIntro />
+              <QuoteIntro kind={service.photo} />
               <QuoteForm defaultRegion={service.area} />
             </div>
           </section>

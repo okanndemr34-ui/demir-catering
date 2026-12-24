@@ -1,18 +1,32 @@
 import { site } from "../lib/site";
 import { ChatIcon, PhoneIcon } from "./Icons";
 
-export default function QuoteIntro() {
+const copy = {
+  personel: {
+    title: "Fiyatınızı şimdi görün.",
+    note: "İş yeri için istiyorsanız vardiya saatini ve haftada kaç gün yemek alacağınızı notlara ekleyin.",
+  },
+  mevlut: {
+    title: "Fiyatınızı şimdi görün.",
+    note: "Sofranın kurulacağı saati ve adresi notlara ekleyin, teslimatı ona göre konuşalım.",
+  },
+  fuar: {
+    title: "Davetinizi anlatın.",
+    text: "Formu doldurun. Butona basınca WhatsApp hazır mesajla açılır, göndermek size kalır.",
+    note: "Aklınızdaki yemekleri ve servis isteyip istemediğinizi notlara yazın. Teklifinizi buna göre hazırlarız.",
+  },
+};
+
+export default function QuoteIntro({ kind = "personel" }) {
+  const { title, text, note } = copy[kind];
   return (
     <div className="quote-copy">
-      <h2>Fiyatınızı şimdi görün.</h2>
+      <h2>{title}</h2>
       <p>
-        Formu doldurun, tahmini tutar altta çıksın. Butona basınca WhatsApp hazır
-        mesajla açılır, göndermek size kalır.
+        {text ??
+          "Formu doldurun, tahmini tutar altta çıksın. Butona basınca WhatsApp hazır mesajla açılır, göndermek size kalır."}
       </p>
-      <p>
-        İş yeri için istiyorsanız vardiya saatini ve haftada kaç gün yemek
-        alacağınızı notlara ekleyin.
-      </p>
+      <p>{note}</p>
       <div className="contact-lines">
         <a href={site.phone.href}>
           <PhoneIcon /> {site.phone.label}

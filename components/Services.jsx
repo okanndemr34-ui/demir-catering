@@ -36,8 +36,8 @@ export default function Services() {
       <div className="section-head">
         <h2>Hangi sofrayı kuralım?</h2>
         <p>
-          Beylikdüzü, Esenyurt, Hadımköy, Büyükçekmece ve Avcılar’da üç işi
-          yapıyoruz.
+          Beylikdüzü, Esenyurt, Hadımköy, Büyükçekmece ve Avcılar’da üç tür
+          yemek hazırlıyoruz.
         </p>
       </div>
       <div className="services">

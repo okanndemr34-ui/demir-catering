@@ -12,11 +12,15 @@ export default function SpecialPanel({ photos = true }) {
     <div className={`panel custom-event ${photos ? "" : "solo"}`}>
       {photos && <EventPhotos />}
       <div>
-        <h3>Fiyatı davetinize göre çıkarıyoruz.</h3>
-        <p>
-          Düğün, nişan, söz, doğum günü, fuar veya şirket yemeği. Şu dört
-          bilgiyi yazın, size özel teklif hazırlayalım.
-        </p>
+        {photos && (
+          <>
+            <h3>Fiyatı davetinize göre çıkarıyoruz.</h3>
+            <p>
+              Düğün, nişan, söz, doğum günü, fuar veya şirket yemeği. Şu dört
+              bilgiyi yazın, size özel teklif hazırlayalım.
+            </p>
+          </>
+        )}
         <dl className="needs">
           {steps.map(([title, text]) => (
             <div key={title}>
