@@ -1566,6 +1566,11 @@ dialog button {
   }
 }
 @media (max-width: 560px) {
+  /* Alt alta sabit: yazı tipi değişince düğmeler satır atlamaz. */
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
