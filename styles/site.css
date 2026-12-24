@@ -1389,8 +1389,9 @@ dialog button {
   /* Alttaki sabit çubuğun üstünde durur. */
   .cookie-banner {
     left: 12px;
+    right: 12px;
     bottom: calc(70px + env(safe-area-inset-bottom));
-    width: calc(100vw - 24px);
+    width: auto;
     padding: 16px;
   }
 }

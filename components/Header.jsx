@@ -15,7 +15,12 @@ const links = [
 export default function Header({ ctaHref = "#teklif" }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
       <Link className="brand" href="/" aria-label="Demir Catering ana sayfa">
         <img
           src="/assets/logo.webp"
@@ -44,9 +49,6 @@ export default function Header({ ctaHref = "#teklif" }) {
         className={open ? "open" : ""}
         onClick={(e) => {
           if (e.target.closest("a")) setOpen(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") setOpen(false);
         }}
       >
         {links.map(([href, label]) => (
